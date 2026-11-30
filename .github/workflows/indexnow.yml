@@ -10,6 +10,12 @@ on:
     paths:
       - 'index.html'
       - 'men/index.html'
+      - 'scalp/index.html'
+      - 'faq/index.html'
+      - 'global/index.html'
+      - 'zh/index.html'
+      - 'about/index.html'
+      - 'robots.txt'
       - 'privacy.html'
       - 'sitemap.xml'
       - 'llms.txt'
@@ -32,7 +38,13 @@ jobs:
             "keyLocation": "https://$HOST/$KEY.txt",
             "urlList": [
               "https://$HOST/",
-              "https://$HOST/men/"
+              "https://$HOST/men/",
+              "https://$HOST/scalp/",
+              "https://$HOST/faq/",
+              "https://$HOST/global/",
+              "https://$HOST/zh/",
+              "https://$HOST/about/",
+              "https://$HOST/llms.txt"
             ]
           }
           JSON

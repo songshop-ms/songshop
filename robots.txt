@@ -1,5 +1,6 @@
 # SONGSHOP 송샵 — www.songshopbysong.com
-# 마지막 갱신: 2026-09-04
+# 마지막 갱신: 2026-12-01
+# 기본은 전부 허용(User-agent: *). 아래 이름별 항목은 "막지 않았다"는 표시용이다.
 
 # ── 일반 검색엔진 ──
 User-agent: *
@@ -43,6 +44,41 @@ User-agent: Claude-User
 Allow: /
 
 User-agent: Perplexity-User
+Allow: /
+
+# ── AI : 기타 검색·답변 엔진 ──
+User-agent: Applebot
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+# ── 중국 검색·AI 엔진 (百度 文心·豆包·元宝·通义/夸克·Kimi 등이 기대는 색인) ──
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: PetalBot
 Allow: /
 
 Sitemap: https://www.songshopbysong.com/sitemap.xml

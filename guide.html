@@ -119,8 +119,6 @@
     -webkit-tap-highlight-color:transparent;
   }
   .zoom img{margin-bottom:0}
-  /* 헤어스트록은 전체폭 이미지라 원래 간격(16px)을 버튼이 대신 갖는다 */
-  .zoom--hero{margin-bottom:16px}
   .zoom::after{
     content:"확대";position:absolute;right:6px;bottom:6px;
     font-size:.62rem;letter-spacing:.04em;color:#fff;
@@ -187,6 +185,30 @@
     background:rgba(44,44,44,.72);color:#fff;font-size:.7rem;font-weight:600;line-height:1.45;
   }
   .mv-d{margin:2px 0 0;font-size:.85rem;color:var(--sub);line-height:1.7;text-align:center}
+
+  /* 헤어스트록 전후 — 위 시술 전 / 아래 시술 후 */
+  .ba{display:grid;gap:10px;margin:14px 0 2px}
+  .ba-m{
+    position:relative;line-height:0;background:var(--soft);
+    border:1px solid var(--line);border-radius:7px;overflow:hidden;
+  }
+  .ba-m video{display:block;width:100%;height:auto;pointer-events:none}
+  .ba-m video::-webkit-media-controls{display:none !important}
+  .ba-m video::-webkit-media-controls-start-playback-button{
+    display:none !important;-webkit-appearance:none;
+  }
+  .ba-m video::-webkit-media-controls-panel,
+  .ba-m video::-webkit-media-controls-overlay-play-button{display:none !important}
+  .ba-s{
+    position:absolute;left:8px;padding:4px 9px;border-radius:20px;
+    background:rgba(44,44,44,.72);color:#fff;font-size:.7rem;font-weight:600;line-height:1.45;
+  }
+  .ba-s.up{top:8px}
+  .ba-s.dn{bottom:8px}
+  .ba-who{
+    position:absolute;right:8px;top:8px;padding:4px 9px;border-radius:20px;
+    background:rgba(253,251,249,.9);color:var(--ink);font-size:.7rem;font-weight:700;line-height:1.45;
+  }
 
   .dual{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
     padding:13px 0;border-bottom:1px solid var(--soft)}
@@ -276,16 +298,36 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
       </div>
     </div>
 
+  </section>
+
+  <!-- 2. 헤어스트록 -->
+  <section>
+    <div class="sec-h"><span class="n">2</span><h2>헤어스트록</h2></div>
+
     <div class="card">
-      <button type="button" class="zoom zoom--hero"
-              data-zoom="/hyper-hs.webp" data-name="극사실 눈썹"
-              data-desc="HAIRSTROKE · 헤어스트록"
-              aria-label="극사실 눈썹 시술 예시 크게 보기">
-        <img class="hero-img" src="/hyper-hs.webp" alt="극사실 눈썹 헤어스트록 시술 예시" loading="lazy">
-      </button>
       <div class="ptag">HAIRSTROKE · 헤어스트록</div>
       <div class="pname">극사실 눈썹</div>
       <p class="pdesc">그라데이션이 한 올 한 올마다 들어가<br>입체감을 최대한으로 살리고,<br>생동감 있게 표현할 수 있습니다.</p>
+
+      <div class="ba">
+        <div class="ba-m">
+          <video src="/hs-w.mp4" poster="/hs-w-poster.jpg"
+                 autoplay loop muted playsinline preload="auto" disablepictureinpicture
+                 aria-label="여자 헤어스트록 시술 전후"></video>
+          <span class="ba-s up">시술 전</span>
+          <span class="ba-s dn">시술 후</span>
+          <span class="ba-who">여자</span>
+        </div>
+        <div class="ba-m">
+          <video src="/hs-m.mp4" poster="/hs-m-poster.jpg"
+                 autoplay loop muted playsinline preload="auto" disablepictureinpicture
+                 aria-label="남자 헤어스트록 시술 전후"></video>
+          <span class="ba-s up">시술 전</span>
+          <span class="ba-s dn">시술 후</span>
+          <span class="ba-who">남자</span>
+        </div>
+      </div>
+
       <div class="prow">
         <div>
           <div class="pwas">정가 <s>40만원</s></div>
@@ -301,14 +343,14 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
     </div>
 
     <div class="note" style="margin-top:12px">
-      세 과정 모두 <b>1:1 얼굴 골격 맞춤 디자인</b>과 <b>관리용 미니 키트</b>가 포함됩니다.<br>
-      할인가는 <b>카카오톡 채널을 추가하시면 발급되는 쿠폰</b>을 적용한 금액이며, <b>눈썹문신에만</b> 해당됩니다.
+      눈썹문신과 헤어스트록 모두 <b>1:1 얼굴 골격 맞춤 디자인</b>과 <b>관리용 미니 키트</b>가 포함됩니다.<br>
+      할인가는 <b>카카오톡 채널을 추가하시면 발급되는 쿠폰</b>을 적용한 금액이며, <b>눈썹문신과 헤어스트록에만</b> 해당됩니다.
     </div>
   </section>
 
   <!-- 2. 함께 받으면 -->
   <section>
-    <div class="sec-h"><span class="n">2</span><h2>함께 받으면</h2></div>
+    <div class="sec-h"><span class="n">3</span><h2>함께 받으면</h2></div>
     <div class="card">
       <div class="combo">
         <div>
@@ -353,7 +395,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
 
   <!-- 3. 두 분이 함께 오시면 -->
   <section>
-    <div class="sec-h"><span class="n">3</span><h2>두 분이 함께 오시면</h2></div>
+    <div class="sec-h"><span class="n">4</span><h2>두 분이 함께 오시면</h2></div>
     <div class="card">
       <div class="dual">
         <span class="dn">베이직 · 메이크업</span>
@@ -372,7 +414,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
 
   <!-- 4. 두피문신 -->
   <section>
-    <div class="sec-h"><span class="n">4</span><h2>두피문신</h2></div>
+    <div class="sec-h"><span class="n">5</span><h2>두피문신</h2></div>
     <div class="card">
       <div class="prow" style="align-items:center;margin-top:0">
         <div class="pname" style="font-size:1.08rem">헤어라인</div>
@@ -406,7 +448,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
 
   <!-- 5. 리터치 -->
   <section>
-    <div class="sec-h"><span class="n">5</span><h2>리터치는 AS입니다</h2></div>
+    <div class="sec-h"><span class="n">6</span><h2>리터치는 AS입니다</h2></div>
     <div class="note">
       <b>눈썹문신의</b> 리터치는 유지기간을 늘리는 시술이 아닙니다. 피부와 생활 환경에 따라 색이 예상보다 빠지거나
       손봐야 할 부분이 생길 수 있어, <b>그때 다시 봐드리는 과정</b>입니다.
@@ -420,7 +462,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
 
   <!-- 6. 재방문 케어 -->
   <section>
-    <div class="sec-h"><span class="n">6</span><h2>다시 오실 땐</h2></div>
+    <div class="sec-h"><span class="n">7</span><h2>다시 오실 땐</h2></div>
     <div class="card">
       <div class="prow" style="align-items:center">
         <div>
@@ -441,7 +483,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
 
   <!-- 7. 진행 순서 -->
   <section>
-    <div class="sec-h"><span class="n">7</span><h2>진행 순서</h2></div>
+    <div class="sec-h"><span class="n">8</span><h2>진행 순서</h2></div>
     <ol class="steps">
       <li>
         <span class="st">사진 상담 (선택)</span>
@@ -468,7 +510,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
 
   <!-- 8. 자주 묻는 것 -->
   <section>
-    <div class="sec-h"><span class="n">8</span><h2>자주 묻는 것</h2></div>
+    <div class="sec-h"><span class="n">9</span><h2>자주 묻는 것</h2></div>
     <div class="card">
       <div class="qa">
         <div class="q">많이 아픈가요?</div>
@@ -500,7 +542,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
 
   <!-- 9. 매장 -->
   <section>
-    <div class="sec-h"><span class="n">9</span><h2>매장</h2></div>
+    <div class="sec-h"><span class="n">10</span><h2>매장</h2></div>
     <div class="card">
       <div class="shop">
         <span class="nm">잠실 본점</span>
@@ -581,7 +623,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
   if (cta) cta.addEventListener('click', function () { track('guide_kakao'); });
 
   /* 영상 자동재생이 막히면(저전력 모드 등) 첫 조작 때 다시 재생 */
-  var mvs = document.querySelectorAll('.mv-m video');
+  var mvs = document.querySelectorAll('.mv-m video, .ba-m video');
   if (mvs.length) {
     var kick = function () {
       mvs.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); });

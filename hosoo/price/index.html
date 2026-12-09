@@ -62,6 +62,16 @@ h1 span{display:block;color:var(--sub);font-weight:600;font-size:1.05rem;letter-
 .media video{display:block;width:100%;height:100%;object-fit:cover;}
 .media-cap{margin-top:8px;font-size:.78rem;color:var(--faint);}
 
+.media--ba{aspect-ratio:720/810;position:relative;}
+.media--ba video{object-fit:fill;}
+.ba-s{
+  position:absolute;left:10px;padding:4px 10px;border-radius:4px;
+  background:rgba(17,18,20,.72);color:var(--paper);
+  font-size:.72rem;font-weight:700;line-height:1.5;letter-spacing:-.01em;
+}
+.ba-s.up{top:10px;}
+.ba-s.dn{bottom:10px;}
+
 .feat{list-style:none;margin-top:22px;}
 .feat li{padding:14px 0;border-top:1px solid var(--line);font-size:.9rem;color:var(--sub);line-height:1.65;}
 .feat li:last-child{border-bottom:1px solid var(--line);}
@@ -138,6 +148,16 @@ footer{margin-top:56px;font-size:.74rem;color:var(--faint);letter-spacing:.03em;
     <h2>극사실 눈썹</h2>
     <p class="desc">내 눈썹에 맞춰 한 올씩 그려 넣는 방식</p>
 
+    <div class="media media--ba">
+      <video autoplay muted loop playsinline preload="metadata" disablepictureinpicture
+             poster="/hosoo/price/hairstroke-ba.jpg?v=1" aria-label="극사실 눈썹 시술 전후">
+        <source src="/hosoo/price/hairstroke-ba.mp4?v=1" type="video/mp4">
+      </video>
+      <span class="ba-s up">시술 전</span>
+      <span class="ba-s dn">시술 후</span>
+    </div>
+    <p class="media-cap">같은 분의 시술 전 · 시술 직후</p>
+
     <div class="media" style="aspect-ratio:16/9">
       <video autoplay muted loop playsinline preload="metadata" poster="/hosoo/price/hairstroke.jpg?v=3">
         <source src="/hosoo/price/hairstroke.mp4?v=3" type="video/mp4">
@@ -147,7 +167,7 @@ footer{margin-top:56px;font-size:.74rem;color:var(--faint);letter-spacing:.03em;
 
     <ul class="feat">
       <li><b>내 눈썹에 맞춘 커스텀</b>원래 눈썹의 모양과 숱을 보고 한 올씩 설계합니다.</li>
-      <li><b>모 두께와 결 흐름까지</b>털의 굵기와 방향을 자유롭게 표현해 진짜 눈썹처럼 보입니다.</li>
+      <li><b>모 두께와 결 흐름까지</b>털의 굵기와 방향을 그대로 따라가고, 디자인 틀을 일부러 딱 떨어지지 않게 두어 진짜 털에 가장 가깝게 만듭니다.</li>
       <li><b>가장 오래 유지</b>약 3년 유지되고, 리터치를 2번 해 드립니다.</li>
     </ul>
 

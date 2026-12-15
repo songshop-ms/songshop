@@ -68,6 +68,15 @@
   }
   .link-btn::after{content:' \2197';color:var(--mute)}
   .link-btn:active{background:var(--soft)}
+  /* 헤어스트록 카드 → 기법 설명 페이지 (.link-btn 은 두피 이동 추적에 쓰여서 별도 클래스) */
+  .learn{
+    display:block;margin-top:14px;padding:13px 16px;border-radius:6px;
+    background:var(--soft);color:var(--ink);text-decoration:none;
+  }
+  .learn small{display:block;font-size:.8rem;line-height:1.5;color:var(--mute)}
+  .learn b{display:block;margin-top:1px;font-size:.95rem;font-weight:600;color:var(--primary-dark)}
+  .learn b::after{content:' \2192'}
+  .learn:active{background:var(--line)}
 
   .pick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
   .pick>div{border:1px solid var(--line);border-radius:7px;text-align:center;background:#FCFAF7;overflow:hidden}
@@ -340,6 +349,10 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
         <span>유지 <b>약 3년</b></span>
         <span>소요 <b>3시간</b></span>
       </div>
+      <a class="learn" href="/embo-hairstroke/">
+        <small>자연결 기법이랑 뭐가 다른가요?</small>
+        <b>헤어스트록 기법 자세히 알아보기</b>
+      </a>
     </div>
 
     <div class="note" style="margin-top:12px">

@@ -78,7 +78,8 @@
   .learn b::after{content:' \2192'}
   .learn:active{background:var(--line)}
 
-  .pick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+  .pick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .pick[hidden]{display:none}
   .pick>div{border:1px solid var(--line);border-radius:7px;text-align:center;background:#FCFAF7;overflow:hidden}
   .pick .t{font-family:'Gowun Batang',serif;font-weight:700;font-size:.98rem;margin-bottom:3px}
   .pick .d{font-size:.76rem;color:var(--mute);line-height:1.5}
@@ -195,8 +196,21 @@
   }
   .mv-d{margin:2px 0 0;font-size:.85rem;color:var(--sub);line-height:1.7;text-align:center}
 
-  /* 헤어스트록 전후 — 위 시술 전 / 아래 시술 후 */
-  .ba{display:grid;gap:10px;margin:14px 0 2px}
+  /* 여자 / 남자 탭 — 눈썹문신 예시, 헤어스트록 전후 공용 */
+  .tabs{
+    display:flex;gap:4px;margin:14px 0 0;padding:4px;
+    background:var(--soft);border-radius:7px;
+  }
+  .tab{
+    flex:1;appearance:none;-webkit-appearance:none;border:0;background:transparent;
+    border-radius:5px;padding:8px 0;font:inherit;font-size:.84rem;font-weight:600;
+    color:var(--mute);cursor:pointer;transition:background .15s,color .15s;
+  }
+  .tab[aria-selected="true"]{
+    background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(44,44,44,.08);
+  }
+  .ba{display:grid;gap:10px;margin:10px 0 2px}
+  .ba-m[hidden]{display:none}
   .ba-m{
     position:relative;line-height:0;background:var(--soft);
     border:1px solid var(--line);border-radius:7px;overflow:hidden;
@@ -214,10 +228,6 @@
   }
   .ba-s.up{top:8px}
   .ba-s.dn{bottom:8px}
-  .ba-who{
-    position:absolute;right:8px;top:8px;padding:4px 9px;border-radius:20px;
-    background:rgba(253,251,249,.9);color:var(--ink);font-size:.7rem;font-weight:700;line-height:1.45;
-  }
 
   .dual{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
     padding:13px 0;border-bottom:1px solid var(--soft)}
@@ -280,7 +290,14 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
         </div>
         <div class="pamt">19<span class="w">만원</span></div>
       </div>
-      <div class="pick">
+      <div class="tabs" role="tablist" aria-label="시술 예시" data-track="guide_brow">
+        <button class="tab" type="button" role="tab"
+                id="bw-tab-w" aria-controls="bw-pick-w" aria-selected="true">여자</button>
+        <button class="tab" type="button" role="tab"
+                id="bw-tab-m" aria-controls="bw-pick-m" aria-selected="false">남자</button>
+      </div>
+
+      <div class="pick" id="bw-pick-w" role="tabpanel" aria-labelledby="bw-tab-w">
         <div>
           <button type="button" class="zoom"
                   data-zoom="/basic.webp" data-name="베이직"
@@ -296,6 +313,27 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
                   data-desc="꼬리에 음영으로 또렷한 인상"
                   aria-label="메이크업 시술 예시 크게 보기">
             <img src="/makeup.webp" alt="메이크업 시술 예시" loading="lazy">
+          </button>
+          <div class="t">메이크업</div><div class="d">꼬리에 음영으로<br>또렷한 인상</div>
+        </div>
+      </div>
+
+      <div class="pick" id="bw-pick-m" role="tabpanel" aria-labelledby="bw-tab-m" hidden>
+        <div>
+          <button type="button" class="zoom"
+                  data-zoom="/basic-m.webp" data-name="베이직"
+                  data-desc="원래 내 눈썹처럼 자연스럽게"
+                  aria-label="남자 베이직 시술 예시 크게 보기">
+            <img src="/basic-m.webp" alt="남자 베이직 시술 예시" loading="lazy">
+          </button>
+          <div class="t">베이직</div><div class="d">원래 내 눈썹처럼<br>자연스럽게</div>
+        </div>
+        <div>
+          <button type="button" class="zoom"
+                  data-zoom="/makeup-m.webp" data-name="메이크업"
+                  data-desc="꼬리에 음영으로 또렷한 인상"
+                  aria-label="남자 메이크업 시술 예시 크게 보기">
+            <img src="/makeup-m.webp" alt="남자 메이크업 시술 예시" loading="lazy">
           </button>
           <div class="t">메이크업</div><div class="d">꼬리에 음영으로<br>또렷한 인상</div>
         </div>
@@ -318,22 +356,26 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
       <div class="pname">극사실 눈썹</div>
       <p class="pdesc">한 올 한 올마다 그라데이션이 들어가<br>입체감을 살리고,<br>디자인 틀을 일부러 딱 떨어지지 않게 두어<br>진짜 털에 가장 가까운 결을 만듭니다.</p>
 
+      <div class="tabs" role="tablist" aria-label="시술 전후" data-track="guide_hs">
+        <button class="tab" type="button" role="tab"
+                id="hs-tab-w" aria-controls="hs-ba-w" aria-selected="true">여자</button>
+        <button class="tab" type="button" role="tab"
+                id="hs-tab-m" aria-controls="hs-ba-m" aria-selected="false">남자</button>
+      </div>
       <div class="ba">
-        <div class="ba-m">
+        <div class="ba-m" id="hs-ba-w" role="tabpanel" aria-labelledby="hs-tab-w">
           <video src="/hs-w.mp4" poster="/hs-w-poster.jpg"
                  autoplay loop muted playsinline preload="auto" disablepictureinpicture
                  aria-label="여자 헤어스트록 시술 전후"></video>
           <span class="ba-s up">시술 전</span>
           <span class="ba-s dn">시술 후</span>
-          <span class="ba-who">여자</span>
         </div>
-        <div class="ba-m">
+        <div class="ba-m" id="hs-ba-m" role="tabpanel" aria-labelledby="hs-tab-m" hidden>
           <video src="/hs-m.mp4" poster="/hs-m-poster.jpg"
-                 autoplay loop muted playsinline preload="auto" disablepictureinpicture
+                 loop muted playsinline preload="metadata" disablepictureinpicture
                  aria-label="남자 헤어스트록 시술 전후"></video>
           <span class="ba-s up">시술 전</span>
           <span class="ba-s dn">시술 후</span>
-          <span class="ba-who">남자</span>
         </div>
       </div>
 
@@ -636,13 +678,39 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
   var mvs = document.querySelectorAll('.mv-m video, .ba-m video');
   if (mvs.length) {
     var kick = function () {
-      mvs.forEach(function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+      mvs.forEach(function (v) {
+        var box = v.parentNode;
+        if (box && box.hidden) return;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      });
     };
     kick();
     ['touchstart', 'click', 'scroll'].forEach(function (e) {
       document.addEventListener(e, kick, { once: true, passive: true });
     });
   }
+
+  /* 여자 / 남자 탭 */
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs'), function (list) {
+    var tabs = list.querySelectorAll('.tab');
+    var key  = list.getAttribute('data-track');
+    Array.prototype.forEach.call(tabs, function (t) {
+      t.addEventListener('click', function () {
+        Array.prototype.forEach.call(tabs, function (o) {
+          var on = (o === t);
+          o.setAttribute('aria-selected', on ? 'true' : 'false');
+          var box = document.getElementById(o.getAttribute('aria-controls'));
+          if (!box) return;
+          box.hidden = !on;
+          var v = box.querySelector('video');
+          if (!v) return;
+          if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else { v.pause(); }
+        });
+        if (key) track(key + '_' + (t.id.slice(-1) === 'm' ? 'm' : 'w'));
+      });
+    });
+  });
 
   /* 두피문신 페이지로 이동 */
   var scalp = document.querySelector('.link-btn');

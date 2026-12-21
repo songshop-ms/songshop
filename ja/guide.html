@@ -50,33 +50,11 @@
   .pamt .w{font-size:.8rem;font-weight:400;color:var(--sub)}
   .pwas{font-size:.82rem;color:var(--mute)}
   .pwas s{color:#B8AFA4}
-  .pcond{
-    display:inline-flex;align-items:center;gap:4px;margin-top:5px;
-    padding:3px 9px;background:var(--kakao);border-radius:20px;
-    font-size:.7rem;font-weight:700;color:#3C1E1E;white-space:nowrap;
-  }
   .spec{
     display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding-top:13px;
     border-top:1px solid var(--soft);font-size:.86rem;color:var(--sub);
   }
   .spec b{color:var(--ink);font-weight:600}
-  .link-btn{
-    display:block;text-align:center;padding:13px;border:1px solid var(--line);
-    border-radius:6px;background:var(--white);color:var(--primary-dark);
-    font-size:.88rem;font-weight:600;text-decoration:none;
-  }
-  .link-btn::after{content:' \2197';color:var(--mute)}
-  .link-btn:active{background:var(--soft)}
-  /* 헤어스트록 카드 → 기법 설명 페이지 (.link-btn 은 두피 이동 추적에 쓰여서 별도 클래스) */
-  .learn{
-    display:block;margin-top:14px;padding:13px 16px;border-radius:6px;
-    background:var(--soft);color:var(--ink);text-decoration:none;
-  }
-  .learn small{display:block;font-size:.8rem;line-height:1.5;color:var(--mute)}
-  .learn b{display:block;margin-top:1px;font-size:.95rem;font-weight:600;color:var(--primary-dark)}
-  .learn b::after{content:' \2192'}
-  .learn:active{background:var(--line)}
-
   .pick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
   .pick[hidden]{display:none}
   .pick>div{border:1px solid var(--line);border-radius:7px;text-align:center;background:#FCFAF7;overflow:hidden}
@@ -239,7 +217,6 @@
   .dp s{color:#C4BBB1}
   .dp b{font-family:'Noto Serif JP',serif;font-size:1.3rem;color:var(--ink);
     font-weight:700;margin-left:4px}
-  .ask{font-size:.88rem;color:var(--sub);line-height:1.75;margin:6px 0 14px}
   .bar{
     position:fixed;left:0;right:0;bottom:0;background:var(--white);
     border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom));
@@ -448,7 +425,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
       </div>
       <div class="dual">
         <span class="dn">超リアル眉</span>
-        <span class="dp"><s>40万ウォン</s> 各 <b>32</b>万ウォン</span>
+        <span class="dp"><s>40万ウォン</s> 各 <b>36</b>万ウォン</span>
       </div>
     </div>
     <div class="note" style="margin-top:10px">
@@ -457,41 +434,9 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
     </div>
   </section>
 
-  <!-- 4. 두피문신 -->
-  <section>
-    <div class="sec-h"><span class="n">5</span><h2>頭皮アートメイク</h2></div>
-    <div class="card">
-      <div class="prow" style="align-items:center;margin-top:0">
-        <div class="pname" style="font-size:1.08rem">ヘアライン</div>
-        <div class="pamt" style="font-size:1.5rem">40<span class="w">万ウォン</span></div>
-      </div>
-      <div class="spec">
-        <span>リタッチ <b>2回が基本</b></span>
-        <span><b>1年以内の追加アフターケア無料</b></span>
-        <span>持続 <b>5年以上</b></span>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="pname" style="font-size:1.05rem;margin-bottom:10px">何回かに分けて仕上げます</div>
-      <div class="ask" style="margin-bottom:0">
-        頭皮は皮脂が多く皮膚も厚いため、細かい点を一度にすべて入れようとすると
-        <b>にじんでしまうこと</b>があります。そのため一度で終わらせず、何回かに分けてゆっくり埋めていきます。
-        <b>リタッチは選択ではなく、工程の一部</b>です。<br><br>
-        通常は<b>3〜4回目</b>で密度が仕上がり、早ければ1ヶ月、遅ければ2ヶ月ほどかかります。
-        頭皮アートメイクは<b>5年以上持続</b>するため、回と回の間隔が2〜3ヶ月以上空いても問題ありません。
-      </div>
-    </div>
-    <div class="card">
-      <div class="pname" style="font-size:1.08rem">分け目 · つむじ</div>
-      <div class="ask">範囲によって必要な作業量が大きく変わるため、金額をあらかじめ決めていません。
-        お写真を送っていただければ、どのくらいになるか先にお伝えします。</div>
-    </div>
-  </section>
-
   <!-- 5. 리터치 -->
   <section>
-    <div class="sec-h"><span class="n">6</span><h2>リタッチはアフターケアです</h2></div>
+    <div class="sec-h"><span class="n">5</span><h2>リタッチはアフターケアです</h2></div>
     <div class="note">
       <b>眉毛アートメイクの</b>リタッチは、持続期間を延ばすための施術ではありません。肌や生活環境によって
       色が思ったより早く抜けたり、手直しが必要な部分が出てくることがあるため、<b>そのときにもう一度お手入れする工程</b>です。
@@ -509,27 +454,9 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
     </div>
   </section>
 
-  <!-- 6. 재방문 케어 -->
-  <section>
-    <div class="sec-h"><span class="n">7</span><h2>また来ていただくとき</h2></div>
-    <div class="card">
-      <div class="prow" style="align-items:center">
-        <div>
-          <div class="pname" style="font-size:1.05rem">1年以内の再来店</div>
-          <div style="font-size:.86rem;color:var(--mute);margin-top:4px">SONGSHOPで施術を受けられた方</div>
-        </div>
-        <div class="pamt" style="font-size:1.5rem">8<span class="w">万ウォン</span></div>
-      </div>
-      <div class="spec">
-        眉は時間が経つと自然に薄くなっていきます。最初の毛流れを長く保っていただけるよう、
-        くっきりと整えてお返しします。
-      </div>
-    </div>
-  </section>
-
   <!-- 7. 진행 순서 -->
   <section>
-    <div class="sec-h"><span class="n">8</span><h2>当日までの流れ</h2></div>
+    <div class="sec-h"><span class="n">6</span><h2>当日までの流れ</h2></div>
     <ol class="steps">
       <li>
         <span class="st">写真カウンセリング（任意）</span>
@@ -556,7 +483,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
 
   <!-- 8. 자주 묻는 것 -->
   <section>
-    <div class="sec-h"><span class="n">9</span><h2>よくあるご質問</h2></div>
+    <div class="sec-h"><span class="n">7</span><h2>よくあるご質問</h2></div>
     <div class="card">
       <div class="qa">
         <div class="q">かなり痛いですか？</div>
@@ -588,7 +515,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
 
   <!-- 9. 매장 -->
   <section>
-    <div class="sec-h"><span class="n">10</span><h2>店舗</h2></div>
+    <div class="sec-h"><span class="n">8</span><h2>店舗</h2></div>
     <div class="card">
       <div class="shop">
         <span class="nm">蚕室 本店</span>
@@ -705,10 +632,6 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
       });
     });
   });
-
-  /* 두피문신 페이지로 이동 */
-  var scalp = document.querySelector('.link-btn');
-  if (scalp) scalp.addEventListener('click', function () { track('guide_scalp'); });
 
   /* 예시 이미지 확대 */
   var lb = document.getElementById('lb');

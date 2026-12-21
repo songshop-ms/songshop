@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>施術のご案内 | SONGSHOP 송샵</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --primary:#8E7C68; --primary-dark:#6D5E4D; --gold:#C9A96E;
+    --bg:#FDFBF9; --white:#fff; --ink:#2C2C2C; --sub:#555;
+    --mute:#8A8078; --line:#E9E1D7; --soft:#F7F3ED; --kakao:#FEE500;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN',system-ui,sans-serif;
+    font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(76px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{font-family:'Noto Serif JP',serif;letter-spacing:-.02em;margin:0}
+
+  header{text-align:center;padding:38px 0 30px}
+  header .logo{font-size:.72rem;letter-spacing:.24em;color:var(--primary);font-weight:700}
+  header h1{font-size:1.6rem;margin:12px 0 8px}
+  header p{margin:0;color:var(--mute);font-size:.92rem}
+
+  section{margin-bottom:34px}
+  .sec-h{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .sec-h .n{
+    width:22px;height:22px;border-radius:50%;background:var(--primary);
+    color:#fff;font-size:.72rem;font-weight:700;display:flex;
+    align-items:center;justify-content:center;flex:0 0 auto;
+  }
+  .sec-h h2{font-size:1.18rem}
+
+  .card{background:var(--white);border:1px solid var(--line);border-radius:9px;padding:22px 20px}
+  .card + .card{margin-top:10px}
+  .card.hi{border:2px solid var(--primary);box-shadow:0 8px 26px rgba(142,124,104,.12)}
+
+  .pname{font-family:'Noto Serif JP',serif;font-size:1.22rem;font-weight:700}
+  .pdesc{margin:6px 0 2px;font-size:.86rem;line-height:1.65;color:var(--sub)}
+  .ptag{font-size:.72rem;letter-spacing:.14em;color:var(--gold);font-weight:700;margin-bottom:6px}
+  .prow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:10px}
+  .pamt{font-family:'Noto Serif JP',serif;font-size:1.9rem;font-weight:700;line-height:1.1}
+  .pamt .w{font-size:.8rem;font-weight:400;color:var(--sub)}
+  .pwas{font-size:.82rem;color:var(--mute)}
+  .pwas s{color:#B8AFA4}
+  .pcond{
+    display:inline-flex;align-items:center;gap:4px;margin-top:5px;
+    padding:3px 9px;background:var(--kakao);border-radius:20px;
+    font-size:.7rem;font-weight:700;color:#3C1E1E;white-space:nowrap;
+  }
+  .spec{
+    display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding-top:13px;
+    border-top:1px solid var(--soft);font-size:.86rem;color:var(--sub);
+  }
+  .spec b{color:var(--ink);font-weight:600}
+  .link-btn{
+    display:block;text-align:center;padding:13px;border:1px solid var(--line);
+    border-radius:6px;background:var(--white);color:var(--primary-dark);
+    font-size:.88rem;font-weight:600;text-decoration:none;
+  }
+  .link-btn::after{content:' \2197';color:var(--mute)}
+  .link-btn:active{background:var(--soft)}
+  /* 헤어스트록 카드 → 기법 설명 페이지 (.link-btn 은 두피 이동 추적에 쓰여서 별도 클래스) */
+  .learn{
+    display:block;margin-top:14px;padding:13px 16px;border-radius:6px;
+    background:var(--soft);color:var(--ink);text-decoration:none;
+  }
+  .learn small{display:block;font-size:.8rem;line-height:1.5;color:var(--mute)}
+  .learn b{display:block;margin-top:1px;font-size:.95rem;font-weight:600;color:var(--primary-dark)}
+  .learn b::after{content:' \2192'}
+  .learn:active{background:var(--line)}
+
+  .pick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .pick[hidden]{display:none}
+  .pick>div{border:1px solid var(--line);border-radius:7px;text-align:center;background:#FCFAF7;overflow:hidden}
+  .pick .t{font-family:'Noto Serif JP',serif;font-weight:700;font-size:.98rem;margin-bottom:3px}
+  .pick .d{font-size:.76rem;color:var(--mute);line-height:1.5}
+
+  .note{background:var(--soft);border-radius:8px;padding:16px 17px;font-size:.9rem;color:var(--sub);line-height:1.8}
+  .note b{color:var(--ink);font-weight:600}
+  .note + .note{margin-top:9px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  .steps li{
+    counter-increment:s;position:relative;padding:0 0 18px 34px;
+    border-left:1px solid var(--line);margin-left:10px;
+  }
+  .steps li:last-child{border-left-color:transparent;padding-bottom:0}
+  .steps li::before{
+    content:counter(s);position:absolute;left:-11px;top:0;width:21px;height:21px;
+    border-radius:50%;background:var(--white);border:1px solid var(--primary);
+    color:var(--primary);font-size:.7rem;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps .st{font-weight:600;display:block;margin-bottom:2px}
+  .steps .sd{font-size:.87rem;color:var(--mute);line-height:1.7}
+
+  .qa{border-bottom:1px solid var(--line);padding:15px 0}
+  .qa:last-child{border-bottom:none;padding-bottom:0}
+  .qa .q{font-weight:600;margin-bottom:5px}
+  .qa .q::before{content:'Q. ';color:var(--primary)}
+  .qa .a{font-size:.9rem;color:var(--sub);line-height:1.8}
+
+  .shop{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--soft)}
+  .shop:last-child{border-bottom:none}
+  .shop .nm{font-family:'Noto Serif JP',serif;font-weight:700;white-space:nowrap}
+  .shop .ad{font-size:.86rem;color:var(--sub);text-align:right;line-height:1.6}
+
+
+  .pick img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:10px}
+  .pick>div{padding:0 0 12px}
+  .pick .t,.pick .d{padding:0 8px}
+  .hero-img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;
+    border-radius:6px;margin:0 0 16px}
+
+  /* ── 예시 이미지 확대 ── */
+  .zoom{
+    display:block;width:100%;margin:0 0 10px;padding:0;border:0;
+    background:none;font:inherit;color:inherit;cursor:zoom-in;position:relative;
+    -webkit-appearance:none;appearance:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .zoom img{margin-bottom:0}
+  .zoom::after{
+    content:"拡大";position:absolute;right:6px;bottom:6px;
+    font-size:.62rem;letter-spacing:.04em;color:#fff;
+    background:rgba(44,44,44,.62);padding:2px 8px;border-radius:999px;
+    pointer-events:none;
+  }
+  .zoom:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+  .lb{
+    position:fixed;inset:0;z-index:60;padding:20px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(24,21,18,.92);cursor:zoom-out;
+    opacity:0;transition:opacity .18s ease;
+  }
+  .lb[hidden]{display:none}
+  .lb.on{opacity:1}
+  .lb-inner{max-width:520px;width:100%}
+  .lb img{
+    width:100%;max-height:74vh;object-fit:contain;
+    display:block;border-radius:8px;background:#fff;
+  }
+  .lb-cap{color:#EFE8DF;text-align:center;margin-top:14px;font-size:.84rem;line-height:1.6}
+  .lb-cap b{
+    display:block;color:#fff;margin-bottom:2px;
+    font-family:'Noto Serif JP',serif;font-size:1.04rem;font-weight:700;
+  }
+  .lb-x{
+    position:absolute;top:12px;right:14px;width:38px;height:38px;
+    border:0;border-radius:50%;background:rgba(255,255,255,.15);
+    color:#fff;font-size:22px;line-height:1;cursor:pointer;
+  }
+  .lb-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){ .lb{transition:none} }
+
+  /* 함께 받으면 / 동반할인 */
+  .combo{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;
+    padding:15px 0;border-bottom:1px solid var(--soft)}
+  .combo:first-child{padding-top:0}
+  .combo:last-child{border-bottom:none;padding-bottom:0}
+  .cb-n{font-family:'Noto Serif JP',serif;font-size:1.05rem;font-weight:700}
+  .cb-inc{font-size:.8rem;color:var(--mute);margin-top:3px}
+  .cb-r{text-align:right;white-space:nowrap}
+  .cb-solo{font-size:.8rem;color:var(--mute)}
+  .cb-with{font-size:.88rem;color:var(--sub);margin-top:2px}
+  .cb-with b{font-family:'Noto Serif JP',serif;font-size:1.4rem;color:var(--ink);
+    font-weight:700;letter-spacing:-.02em}
+  /* 시술 결과 영상 — 바로 위 항목에 붙여 한 묶음으로 */
+  .combo.cb-mv{border-bottom:none;padding-bottom:11px}
+  .mv{display:grid;gap:8px}
+  .mv-m{
+    position:relative;line-height:0;background:var(--soft);
+    border:1px solid var(--line);border-radius:7px;overflow:hidden;
+  }
+  .mv-m video{display:block;width:100%;height:auto;pointer-events:none}
+  /* 저전력 모드 등에서 뜨는 재생 버튼·컨트롤 숨김 */
+  .mv-m video::-webkit-media-controls{display:none !important}
+  .mv-m video::-webkit-media-controls-start-playback-button{
+    display:none !important;-webkit-appearance:none;
+  }
+  .mv-m video::-webkit-media-controls-panel,
+  .mv-m video::-webkit-media-controls-overlay-play-button{display:none !important}
+  .mv-tag{
+    position:absolute;left:8px;bottom:8px;padding:4px 9px;border-radius:20px;
+    background:rgba(44,44,44,.72);color:#fff;font-size:.7rem;font-weight:600;line-height:1.45;
+  }
+  .mv-d{margin:2px 0 0;font-size:.85rem;color:var(--sub);line-height:1.7;text-align:center}
+
+  /* 여자 / 남자 탭 — 눈썹문신 예시, 헤어스트록 전후 공용 */
+  .tabs{
+    display:flex;gap:4px;margin:14px 0 0;padding:4px;
+    background:var(--soft);border-radius:7px;
+  }
+  .tab{
+    flex:1;appearance:none;-webkit-appearance:none;border:0;background:transparent;
+    border-radius:5px;padding:8px 0;font:inherit;font-size:.84rem;font-weight:600;
+    color:var(--mute);cursor:pointer;transition:background .15s,color .15s;
+  }
+  .tab[aria-selected="true"]{
+    background:var(--white);color:var(--ink);box-shadow:0 1px 3px rgba(44,44,44,.08);
+  }
+  .ba{display:grid;gap:10px;margin:10px 0 2px}
+  .ba-m[hidden]{display:none}
+  .ba-m{
+    position:relative;line-height:0;background:var(--soft);
+    border:1px solid var(--line);border-radius:7px;overflow:hidden;
+  }
+  .ba-m video{display:block;width:100%;height:auto;pointer-events:none}
+  .ba-m video::-webkit-media-controls{display:none !important}
+  .ba-m video::-webkit-media-controls-start-playback-button{
+    display:none !important;-webkit-appearance:none;
+  }
+  .ba-m video::-webkit-media-controls-panel,
+  .ba-m video::-webkit-media-controls-overlay-play-button{display:none !important}
+  .ba-s{
+    position:absolute;left:8px;padding:4px 9px;border-radius:20px;
+    background:rgba(44,44,44,.72);color:#fff;font-size:.7rem;font-weight:600;line-height:1.45;
+  }
+  .ba-s.up{top:8px}
+  .ba-s.dn{bottom:8px}
+
+  .dual{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;
+    padding:13px 0;border-bottom:1px solid var(--soft)}
+  .dual .dn{flex:1 1 100%}
+  .dual .dp{flex:1 1 100%;text-align:right}
+  .dual:first-child{padding-top:0}
+  .dual:last-child{border-bottom:none;padding-bottom:0}
+  .dn{font-weight:600}
+  .dp{white-space:nowrap;font-size:.86rem;color:var(--mute)}
+  .dp s{color:#C4BBB1}
+  .dp b{font-family:'Noto Serif JP',serif;font-size:1.3rem;color:var(--ink);
+    font-weight:700;margin-left:4px}
+  .ask{font-size:.88rem;color:var(--sub);line-height:1.75;margin:6px 0 14px}
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;background:var(--white);
+    border-top:1px solid var(--line);padding:10px 20px calc(10px + env(safe-area-inset-bottom));
+    z-index:10;
+  }
+  .bar a{
+    display:block;max-width:480px;margin:0 auto;background:var(--primary-dark);color:#fff;
+    text-align:center;padding:15px;border-radius:6px;font-weight:700;
+    text-decoration:none;font-size:1rem;
+  }
+  footer{text-align:center;color:var(--mute);font-size:.8rem;padding:8px 0 20px;line-height:1.7}
+</style>
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1885392752224522');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /></noscript>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">SONGSHOP</div>
+    <h1>施術のご案内</h1>
+    <p>カウンセリングから施術まで、<br>院長が直接担当します</p>
+  </header>
+
+  <!-- 1. 가격 -->
+  <section>
+    <div class="sec-h"><span class="n">1</span><h2>眉毛アートメイク</h2></div>
+
+    <div class="card hi">
+      <div class="pname">眉毛アートメイク</div>
+      <div class="prow">
+        <div></div>
+        <div class="pamt">20<span class="w">万ウォン</span></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="施術例" data-track="guide_brow">
+        <button class="tab" type="button" role="tab"
+                id="bw-tab-w" aria-controls="bw-pick-w" aria-selected="true">女性</button>
+        <button class="tab" type="button" role="tab"
+                id="bw-tab-m" aria-controls="bw-pick-m" aria-selected="false">男性</button>
+      </div>
+
+      <div class="pick" id="bw-pick-w" role="tabpanel" aria-labelledby="bw-tab-w">
+        <div>
+          <button type="button" class="zoom"
+                  data-zoom="/basic.webp" data-name="ベーシック"
+                  data-desc="もともとの眉のように自然に"
+                  aria-label="ベーシックの施術例を拡大">
+            <img src="/basic.webp" alt="ベーシックの施術例" loading="lazy">
+          </button>
+          <div class="t">ベーシック</div><div class="d">もともとの眉のように<br>自然に</div>
+        </div>
+        <div>
+          <button type="button" class="zoom"
+                  data-zoom="/makeup.webp" data-name="メイクアップ"
+                  data-desc="眉尻の陰影ではっきりした印象に"
+                  aria-label="メイクアップの施術例を拡大">
+            <img src="/makeup.webp" alt="メイクアップの施術例" loading="lazy">
+          </button>
+          <div class="t">メイクアップ</div><div class="d">眉尻の陰影で<br>はっきりした印象に</div>
+        </div>
+      </div>
+
+      <div class="pick" id="bw-pick-m" role="tabpanel" aria-labelledby="bw-tab-m" hidden>
+        <div>
+          <button type="button" class="zoom"
+                  data-zoom="/basic-m.webp" data-name="ベーシック"
+                  data-desc="もともとの眉のように自然に"
+                  aria-label="男性ベーシックの施術例を拡大">
+            <img src="/basic-m.webp" alt="男性ベーシックの施術例" loading="lazy">
+          </button>
+          <div class="t">ベーシック</div><div class="d">もともとの眉のように<br>自然に</div>
+        </div>
+        <div>
+          <button type="button" class="zoom"
+                  data-zoom="/makeup-m.webp" data-name="メイクアップ"
+                  data-desc="眉尻の陰影ではっきりした印象に"
+                  aria-label="男性メイクアップの施術例を拡大">
+            <img src="/makeup-m.webp" alt="男性メイクアップの施術例" loading="lazy">
+          </button>
+          <div class="t">メイクアップ</div><div class="d">眉尻の陰影で<br>はっきりした印象に</div>
+        </div>
+      </div>
+      <div class="spec">
+        <span>リタッチ <b>1回込み（1年以内）</b></span>
+        <span>持続 <b>1〜2年</b></span>
+        <span>所要 <b>1時間30分</b></span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 2. 헤어스트록 -->
+  <section>
+    <div class="sec-h"><span class="n">2</span><h2>ヘアストローク</h2></div>
+
+    <div class="card">
+      <div class="ptag">HAIRSTROKE · ヘアストローク</div>
+      <div class="pname">超リアル眉</div>
+      <p class="pdesc">一本一本にグラデーションを入れて<br>立体感を出し、<br>デザインの枠をあえてきっちり決めすぎないことで<br>本物の毛にいちばん近い毛流れをつくります。</p>
+
+      <div class="tabs" role="tablist" aria-label="施術前後" data-track="guide_hs">
+        <button class="tab" type="button" role="tab"
+                id="hs-tab-w" aria-controls="hs-ba-w" aria-selected="true">女性</button>
+        <button class="tab" type="button" role="tab"
+                id="hs-tab-m" aria-controls="hs-ba-m" aria-selected="false">男性</button>
+      </div>
+      <div class="ba">
+        <div class="ba-m" id="hs-ba-w" role="tabpanel" aria-labelledby="hs-tab-w">
+          <video src="/hs-w.mp4" poster="/hs-w-poster.jpg"
+                 autoplay loop muted playsinline preload="auto" disablepictureinpicture
+                 aria-label="女性 ヘアストローク 施術前後"></video>
+          <span class="ba-s up">施術前</span>
+          <span class="ba-s dn">施術後</span>
+        </div>
+        <div class="ba-m" id="hs-ba-m" role="tabpanel" aria-labelledby="hs-tab-m" hidden>
+          <video src="/hs-m.mp4" poster="/hs-m-poster.jpg"
+                 loop muted playsinline preload="metadata" disablepictureinpicture
+                 aria-label="男性 ヘアストローク 施術前後"></video>
+          <span class="ba-s up">施術前</span>
+          <span class="ba-s dn">施術後</span>
+        </div>
+      </div>
+
+      <div class="prow">
+        <div></div>
+        <div class="pamt">40<span class="w">万ウォン</span></div>
+      </div>
+      <div class="spec">
+        <span>リタッチ <b>2回込み（1年以内）</b></span>
+        <span>持続 <b>約3年</b></span>
+        <span>所要 <b>3時間</b></span>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:12px">
+      眉毛アートメイクもヘアストロークも、<b>お一人ずつの骨格に合わせたデザイン</b>と<b>ホームケア用ミニキット</b>が含まれます。
+    </div>
+  </section>
+
+  <!-- 2. 함께 받으면 -->
+  <section>
+    <div class="sec-h"><span class="n">3</span><h2>一緒に受けると</h2></div>
+    <div class="card">
+      <div class="combo">
+        <div>
+          <div class="cb-n">リップアートメイク</div>
+          <div class="cb-inc">リタッチ込み</div>
+        </div>
+        <div class="cb-r">
+          <div class="cb-solo">単独 30万ウォン</div>
+          <div class="cb-with">眉と一緒に <b>25</b>万ウォン</div>
+        </div>
+      </div>
+      <div class="combo cb-mv">
+        <div>
+          <div class="cb-n">まつ毛パーマ</div>
+          <div class="cb-inc">からみ防止クリニック込み</div>
+        </div>
+        <div class="cb-r">
+          <div class="cb-solo">単独 4万ウォン</div>
+          <div class="cb-with">眉と一緒に <b>2</b>万ウォン</div>
+        </div>
+      </div>
+      <div class="mv">
+        <div class="mv-m">
+          <video src="/lash-mono.mp4" poster="/lash-mono-poster.jpg"
+                 autoplay loop muted playsinline preload="auto" disablepictureinpicture
+                 aria-label="まつ毛パーマ 施術後 - 一重"></video>
+          <span class="mv-tag">一重</span>
+        </div>
+        <div class="mv-m">
+          <video src="/lash-double.mp4" poster="/lash-double-poster.jpg"
+                 autoplay loop muted playsinline preload="auto" disablepictureinpicture
+                 aria-label="まつ毛パーマ 施術後 - 二重"></video>
+          <span class="mv-tag">二重</span>
+        </div>
+        <p class="mv-d">からみ防止クリニックが含まれるため、時間が経ってもまつ毛がからむことがありません。</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:10px">
+      眉毛アートメイクと<b>同じ日に一緒に受けていただく場合</b>の金額です。
+    </div>
+  </section>
+
+  <!-- 3. 두 분이 함께 오시면 -->
+  <section>
+    <div class="sec-h"><span class="n">4</span><h2>お二人でお越しの場合</h2></div>
+    <div class="card">
+      <div class="dual">
+        <span class="dn">ベーシック · メイクアップ</span>
+        <span class="dp"><s>20万ウォン</s> 各 <b>18</b>万ウォン</span>
+      </div>
+      <div class="dual">
+        <span class="dn">超リアル眉</span>
+        <span class="dp"><s>40万ウォン</s> 各 <b>32</b>万ウォン</span>
+      </div>
+    </div>
+    <div class="note" style="margin-top:10px">
+      同じ日にお二人で一緒にご来店いただくと、<b>おひとりずつ</b>上記の金額で施術いたします。<br>
+      <b>お二人割引と「一緒に受けると」の割引は併用できます。</b>
+    </div>
+  </section>
+
+  <!-- 4. 두피문신 -->
+  <section>
+    <div class="sec-h"><span class="n">5</span><h2>頭皮アートメイク</h2></div>
+    <div class="card">
+      <div class="prow" style="align-items:center;margin-top:0">
+        <div class="pname" style="font-size:1.08rem">ヘアライン</div>
+        <div class="pamt" style="font-size:1.5rem">40<span class="w">万ウォン</span></div>
+      </div>
+      <div class="spec">
+        <span>リタッチ <b>2回が基本</b></span>
+        <span><b>1年以内の追加アフターケア無料</b></span>
+        <span>持続 <b>5年以上</b></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="pname" style="font-size:1.05rem;margin-bottom:10px">何回かに分けて仕上げます</div>
+      <div class="ask" style="margin-bottom:0">
+        頭皮は皮脂が多く皮膚も厚いため、細かい点を一度にすべて入れようとすると
+        <b>にじんでしまうこと</b>があります。そのため一度で終わらせず、何回かに分けてゆっくり埋めていきます。
+        <b>リタッチは選択ではなく、工程の一部</b>です。<br><br>
+        通常は<b>3〜4回目</b>で密度が仕上がり、早ければ1ヶ月、遅ければ2ヶ月ほどかかります。
+        頭皮アートメイクは<b>5年以上持続</b>するため、回と回の間隔が2〜3ヶ月以上空いても問題ありません。
+      </div>
+    </div>
+    <div class="card">
+      <div class="pname" style="font-size:1.08rem">分け目 · つむじ</div>
+      <div class="ask">範囲によって必要な作業量が大きく変わるため、金額をあらかじめ決めていません。
+        お写真を送っていただければ、どのくらいになるか先にお伝えします。</div>
+    </div>
+  </section>
+
+  <!-- 5. 리터치 -->
+  <section>
+    <div class="sec-h"><span class="n">6</span><h2>リタッチはアフターケアです</h2></div>
+    <div class="note">
+      <b>眉毛アートメイクの</b>リタッチは、持続期間を延ばすための施術ではありません。肌や生活環境によって
+      色が思ったより早く抜けたり、手直しが必要な部分が出てくることがあるため、<b>そのときにもう一度お手入れする工程</b>です。
+      初回はあえて薄めに入れるので、<b>4〜8週の間</b>に受けていただくのがいちばん良いタイミングです。
+    </div>
+    <div class="note">
+      特に<b>ベーシックは色素を少なめに入れる</b>ため、少し抜けただけでも薄く見えることがあります。
+      そのため眉毛アートメイクには、リタッチが基本で含まれています。
+    </div>
+    <div class="note">
+      <b>日本からお越しのお客様は、すべてのリタッチの期限を1年とさせていただいています。</b><br>
+      毎回韓国までお越しいただくのは難しいと思いますので、お客様のために少しでも配慮したい
+      という気持ちからです。いちばん良いタイミングは4〜8週ですが、それを過ぎても
+      <b>施術から1年以内であれば、いつでも</b>含まれているリタッチをお受けいただけます。
+    </div>
+  </section>
+
+  <!-- 6. 재방문 케어 -->
+  <section>
+    <div class="sec-h"><span class="n">7</span><h2>また来ていただくとき</h2></div>
+    <div class="card">
+      <div class="prow" style="align-items:center">
+        <div>
+          <div class="pname" style="font-size:1.05rem">1年以内の再来店</div>
+          <div style="font-size:.86rem;color:var(--mute);margin-top:4px">SONGSHOPで施術を受けられた方</div>
+        </div>
+        <div class="pamt" style="font-size:1.5rem">8<span class="w">万ウォン</span></div>
+      </div>
+      <div class="spec">
+        眉は時間が経つと自然に薄くなっていきます。最初の毛流れを長く保っていただけるよう、
+        くっきりと整えてお返しします。
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 진행 순서 -->
+  <section>
+    <div class="sec-h"><span class="n">8</span><h2>当日までの流れ</h2></div>
+    <ol class="steps">
+      <li>
+        <span class="st">写真カウンセリング（任意）</span>
+        <span class="sd">正面のお写真を1枚お送りいただければ、どの施術が合うか先にお伝えします。
+        先にご予約をお取りいただかなくても大丈夫です。</span>
+      </li>
+      <li>
+        <span class="st">ご来店 · デザイン</span>
+        <span class="sd">お客様の眉の状態と印象、イメージを見ながらデザインを描きます。
+        座った状態と横になった状態、目を開けたときと閉じたときの顔をすべて合わせて、
+        <b>左右のバランスとデザインを整えて</b>いきます。</span>
+      </li>
+      <li>
+        <span class="st">施術</span>
+        <span class="sd">麻酔クリームを十分に塗ってから進めます。
+        初回は薄めに入れるので、翌日からすぐ普段どおりの生活ができます。</span>
+      </li>
+      <li>
+        <span class="st">リタッチ</span>
+        <span class="sd">4〜8週のあいだ、色が落ち着いたあとに、消えたり薄くなった部分をもう一度お手入れします。別のデザインに変えたい場合は、デザインの変更も可能です。<b>日本からお越しのお客様は、施術から1年以内であればいつでもお受けいただけます。</b></span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 8. 자주 묻는 것 -->
+  <section>
+    <div class="sec-h"><span class="n">9</span><h2>よくあるご質問</h2></div>
+    <div class="card">
+      <div class="qa">
+        <div class="q">かなり痛いですか？</div>
+        <div class="a">麻酔クリームを十分に塗ってから始めます。施術中に眠ってしまう方も多いです。
+          痛みに敏感な方は、あらかじめお知らせください。</div>
+      </div>
+      <div class="qa">
+        <div class="q">翌日からすぐ仕事に行っても大丈夫ですか？</div>
+        <div class="a">大丈夫です。最初から薄めに入れるので、施術直後でも普段どおりお過ごしいただけます。
+          2〜3日は少し濃く見え、4〜5日ほどで最終的な色に落ち着きます。</div>
+      </div>
+      <div class="qa">
+        <div class="q">どのくらい持ちますか？</div>
+        <div class="a">ベーシック・メイクアップは1〜2年、超リアル眉は約3年です。
+          ご希望の色味や肌質によって変わることがあります。</div>
+      </div>
+      <div class="qa">
+        <div class="q">以前入れたアートメイクが残っているのですが、できますか？</div>
+        <div class="a">残っている色と濃さによって異なります。<b>正面のお写真を送っていただければ</b>、
+          そのまま上から入れられるかどうか先に確認してお伝えします。</div>
+      </div>
+      <div class="qa">
+        <div class="q">運動やシャワーはいつからできますか？</div>
+        <div class="a">1週間は激しい運動とサウナ、長時間のシャワーはお控えください。
+          そのあとは普段どおりで大丈夫です。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 매장 -->
+  <section>
+    <div class="sec-h"><span class="n">10</span><h2>店舗</h2></div>
+    <div class="card">
+      <div class="shop">
+        <span class="nm">蚕室 本店</span>
+        <span class="ad">ソウル特別市 松坡区<br>百済古墳路7キル 24-19<br>서울 송파구 백제고분로7길 24-19<br>10:00 – 22:00 · 予約制</span>
+      </div>
+      <div class="shop">
+        <span class="nm">江陵</span>
+        <span class="ad">江原特別自治道 江陵市<br>土城路 118<br>강원특별자치도 강릉시 토성로 118<br>10:00 – 22:00 · 予約制</span>
+      </div>
+    </div>
+    <div class="note" style="margin-top:10px">
+      定休日はなく、ご予約の日程に合わせて営業しています。
+      どちらの店舗も院長が直接施術し、基準も同じです。
+    </div>
+  </section>
+
+  <footer>SONGSHOP 송샵 · 蚕室本店 &amp; 江陵</footer>
+</div>
+
+<div class="bar">
+  <a href="https://www.instagram.com/__songshop/" target="_blank" rel="noopener">
+    Instagram のDMで日程を問い合わせる
+  </a>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="施術例を拡大" hidden>
+  <button type="button" class="lb-x" id="lbX" aria-label="閉じる">&times;</button>
+  <div class="lb-inner">
+    <img id="lbImg" src="" alt="">
+    <div class="lb-cap"><b id="lbName"></b><span id="lbDesc"></span></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  /* 링크를 어디에 붙였는지 구분: /guide?src=kakao, ?src=channel 등 */
+  var SRC = (function () {
+    try { return new URLSearchParams(location.search).get('src') || 'direct'; }
+    catch (e) { return 'direct'; }
+  })();
+  var sent = {};
+  /* 표준 이벤트는 쏘지 않는다.
+     Contact 는 랜딩의 카톡 클릭 지표이고, 여기서도 쏘면
+     같은 사람이 두 번 세어져 광고 성과가 부풀려진다. */
+  function track(name, extra) {
+    if (sent[name]) return;
+    sent[name] = 1;
+    var p = { src: SRC, lp: 'guide_ja' };
+    for (var k in extra) p[k] = extra[k];
+    try { if (typeof fbq === 'function') fbq('trackCustom', name, p); } catch (e) {}
+  }
+
+  track('guide_view');
+
+  /* 가격 카드를 실제로 봤는가 */
+  var price = document.querySelector('.card.hi');
+  if (price && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, ob) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { track('guide_price'); ob.disconnect(); }
+      });
+    }, { threshold: 0.4 }).observe(price);
+  }
+
+  /* 매장 안내까지 = 끝까지 읽음 */
+  var last = document.querySelector('footer');
+  if (last && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es, ob) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { track('guide_read_end'); ob.disconnect(); }
+      });
+    }, { threshold: 0.5 }).observe(last);
+  }
+
+  /* 인스타 DM 으로 */
+  var cta = document.querySelector('.bar a');
+  if (cta) cta.addEventListener('click', function () { track('guide_dm'); });
+
+  /* 영상 자동재생이 막히면(저전력 모드 등) 첫 조작 때 다시 재생 */
+  var mvs = document.querySelectorAll('.mv-m video, .ba-m video');
+  if (mvs.length) {
+    var kick = function () {
+      mvs.forEach(function (v) {
+        var box = v.parentNode;
+        if (box && box.hidden) return;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      });
+    };
+    kick();
+    ['touchstart', 'click', 'scroll'].forEach(function (e) {
+      document.addEventListener(e, kick, { once: true, passive: true });
+    });
+  }
+
+  /* 여자 / 남자 탭 */
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs'), function (list) {
+    var tabs = list.querySelectorAll('.tab');
+    var key  = list.getAttribute('data-track');
+    Array.prototype.forEach.call(tabs, function (t) {
+      t.addEventListener('click', function () {
+        Array.prototype.forEach.call(tabs, function (o) {
+          var on = (o === t);
+          o.setAttribute('aria-selected', on ? 'true' : 'false');
+          var box = document.getElementById(o.getAttribute('aria-controls'));
+          if (!box) return;
+          box.hidden = !on;
+          var v = box.querySelector('video');
+          if (!v) return;
+          if (on) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else { v.pause(); }
+        });
+        if (key) track(key + '_' + (t.id.slice(-1) === 'm' ? 'm' : 'w'));
+      });
+    });
+  });
+
+  /* 두피문신 페이지로 이동 */
+  var scalp = document.querySelector('.link-btn');
+  if (scalp) scalp.addEventListener('click', function () { track('guide_scalp'); });
+
+  /* 예시 이미지 확대 */
+  var lb = document.getElementById('lb');
+  if (lb) {
+    var lbImg  = document.getElementById('lbImg');
+    var lbName = document.getElementById('lbName');
+    var lbDesc = document.getElementById('lbDesc');
+    var lbX    = document.getElementById('lbX');
+    var opener = null;
+    var hideT  = null;
+
+    function openLb(btn) {
+      /* 닫는 중에 다시 열면 예약된 hidden 처리가 창을 삼켜버린다 */
+      if (hideT) { clearTimeout(hideT); hideT = null; }
+      opener = btn;
+      lbImg.src = btn.getAttribute('data-zoom');
+      lbImg.alt = btn.getAttribute('data-name') + ' の施術例';
+      lbName.textContent = btn.getAttribute('data-name');
+      lbDesc.textContent = btn.getAttribute('data-desc');
+      lb.hidden = false;
+      /* hidden 해제 후 다음 프레임에 켜야 트랜지션이 산다 */
+      requestAnimationFrame(function () { lb.classList.add('on'); });
+      document.body.style.overflow = 'hidden';
+      lbX.focus();
+      track('guide_zoom', { which: btn.getAttribute('data-name') });
+    }
+
+    function closeLb() {
+      lb.classList.remove('on');
+      document.body.style.overflow = '';
+      hideT = setTimeout(function () { lb.hidden = true; hideT = null; }, 180);
+      if (opener) { opener.focus(); opener = null; }
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.zoom'), function (b) {
+      b.addEventListener('click', function () { openLb(b); });
+    });
+
+    /* 어디를 눌러도 닫는다 — 사진을 한 번 더 터치하는 게 가장 자연스럽다 */
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !lb.hidden) closeLb();
+    });
+  }
+})();
+</script>
+</body>
+</html>

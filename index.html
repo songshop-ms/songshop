@@ -2,6 +2,26 @@
 <html lang="ko">
 <head>
     <meta charset="UTF-8">
+    <script>
+    /* 언어 자동 전환 (픽셀·GA보다 먼저). 직접 고른 언어(ss_lang)가 브라우저 언어보다 우선. ?nolang 이면 이동 없음.
+       검색 크롤러는 영어 환경이라 /global/ 과 메인에 그대로 머문다. */
+    (function(){try{
+      var q=location.search; if(/[?&]nolang(=|&|$)/.test(q)) return;
+      var here='ko', map={ko:'/',en:'/global/',zh:'/global/zh/','zh-tw':'/global/zh-tw/',ja:'/global/ja/'};
+      var saved=null; try{saved=localStorage.getItem('ss_lang');}catch(e){}
+      var t=null;
+      if(saved && map[saved]){ t=saved; }
+      else{
+        var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+        if(l.indexOf('ja')===0) t='ja';
+        else if(/^zh-(tw|hk|mo|hant)/.test(l)) t='zh-tw';
+        else if(l.indexOf('zh')===0) t='zh';
+        else if(l.indexOf('ko')===0) t='ko';
+        else if(here==='ko' && /[?&]utm_campaign=gbp(&|$)/.test(q)) t='en';
+      }
+      if(t && t!==here) location.replace(map[t]+q+location.hash);
+    }catch(e){}})();
+    </script>
     <meta name="facebook-domain-verification" content="q6ea1lal1z98xvxd8bp1v10vbc4ljm" />
     <meta name="naver-site-verification" content="ec2353b8ae3acd35de8e98ff487a312c73c2b373" />
     <!-- [Meta Pixel Code] -->
@@ -43,8 +63,10 @@
     <link rel="canonical" href="https://www.songshopbysong.com/">
     <link rel="alternate" hreflang="ko" href="https://www.songshopbysong.com/">
     <link rel="alternate" hreflang="en" href="https://www.songshopbysong.com/global/">
-    <link rel="alternate" hreflang="zh-Hans" href="https://www.songshopbysong.com/zh/">
-    <link rel="alternate" hreflang="x-default" href="https://www.songshopbysong.com/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.songshopbysong.com/global/zh/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.songshopbysong.com/global/zh-tw/">
+    <link rel="alternate" hreflang="ja" href="https://www.songshopbysong.com/global/ja/">
+    <link rel="alternate" hreflang="x-default" href="https://www.songshopbysong.com/global/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -767,6 +789,12 @@
         }
 
     </style>
+<style>
+/* 언어 선택 탭 */
+.lang-tabs{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:center;padding:calc(8px + env(safe-area-inset-top)) 6px 22px;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0))}
+.lang-tabs a{flex:0 0 auto;color:rgba(255,255,255,.8);text-decoration:none;font-size:13px;line-height:20px;padding:9px 8px 7px;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.55);border-bottom:2px solid transparent}
+.lang-tabs a[aria-current]{color:#fff;font-weight:700;border-bottom-color:#fff}
+</style>
 </head>
 <body>
 
@@ -779,6 +807,7 @@
 
     <!-- Hero Section -->
     <header class="hero" data-sec="1_hero">
+        <nav class="lang-tabs" aria-label="Language"><a href="/" lang="ko" hreflang="ko" data-lang="ko" aria-current="page">한국어</a><a href="/global/" lang="en" hreflang="en" data-lang="en">English</a><a href="/global/zh/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">简体中文</a><a href="/global/zh-tw/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-tw">繁體中文</a><a href="/global/ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></nav>
         <video id="hero-video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="metadata" poster="/hero-poster.webp">
             <source src="/hero.mp4" type="video/mp4">
         </video>
@@ -1167,7 +1196,7 @@
                 <p class="store-note">고정 휴무일 없이 예약 일정에 맞춰 운영합니다. 가격 안내와 예약은 카카오톡으로 문의해 주세요.</p>
             </section>
             <p class="biz-info"><span>상호 SONGSHOP(송샵)</span> · <span>대표 송민성</span> · <span>사업자등록번호 105-49-01453</span> · <span>contact@songshopbysong.com</span></p>
-            <p class="biz-info"><a href="/faq/" style="color:inherit">자주 묻는 질문</a> · <a href="/men/" style="color:inherit">남자 눈썹문신</a> · <a href="/scalp/" style="color:inherit">두피문신</a> · <a href="/global/" lang="en" hreflang="en" style="color:inherit">English</a> · <a href="/zh/" lang="zh-Hans" hreflang="zh-Hans" style="color:inherit">中文</a></p>
+            <p class="biz-info"><a href="/faq/" style="color:inherit">자주 묻는 질문</a> · <a href="/men/" style="color:inherit">남자 눈썹문신</a> · <a href="/scalp/" style="color:inherit">두피문신</a> · <a href="/global/" lang="en" hreflang="en" data-lang="en" style="color:inherit">English</a> · <a href="/global/zh/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh" style="color:inherit">简体中文</a> · <a href="/global/zh-tw/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-tw" style="color:inherit">繁體中文</a> · <a href="/global/ja/" lang="ja" hreflang="ja" data-lang="ja" style="color:inherit">日本語</a></p>
             <p>&copy; 2025 SONGSHOP. All rights reserved.</p>
         </div>
     </footer>
@@ -1859,6 +1888,13 @@
     }
   ]
 }
+</script>
+<script>
+/* 직접 고른 언어를 기억한다 */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-lang]');
+  if(a){try{localStorage.setItem('ss_lang',a.getAttribute('data-lang'));}catch(_){}}
+});
 </script>
 </body>
 </html>

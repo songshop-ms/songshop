@@ -14,8 +14,10 @@
 - [SONGSHOP 눈썹문신](https://www.songshopbysong.com/): 자연눈썹·잔흔커버·두피문신(SMP) 시술 안내, 시술 전후 사례, 상담 절차, 자주 묻는 질문
 - [남자 눈썹문신 — HOSOO STUDIO](https://www.songshopbysong.com/men/): 같은 원장이 잠실새내역 근처에서 운영하는 남성 전용 브랜드. 시술 직후 눈썹을 쓸어 올린 무편집 영상, 남성 케이스 전후 사진, 남성 FAQ
 - [두피문신 — BY SONG SCALP](https://www.songshopbysong.com/scalp/): 헤어라인·M자, 가르마·정수리 숱보강, 흉터 커버 시술 사례
-- [Nano Brows (English)](https://www.songshopbysong.com/global/): 외국인 손님용 헤어스트로크(나노) 눈썹 안내
-- [中文介绍](https://www.songshopbysong.com/zh/): 중국어(간체) 안내
+- [English](https://www.songshopbysong.com/global/): 외국인 손님 공용 주소(브라우저 언어에 맞춰 연결)
+- [日本語](https://www.songshopbysong.com/global/ja/): 일본어 안내
+- [繁體中文](https://www.songshopbysong.com/global/zh-tw/): 번체 중국어 안내
+- [简体中文](https://www.songshopbysong.com/global/zh/): 간체 중국어 안내
 - [About (English)](https://www.songshopbysong.com/about/): 사업자 정보와 운영 방식
 
 ## 시술 범위

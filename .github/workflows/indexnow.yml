@@ -14,6 +14,9 @@ on:
       - 'faq/index.html'
       - 'global/index.html'
       - 'zh/index.html'
+      - 'global/ja/index.html'
+      - 'global/zh-tw/index.html'
+      - 'global/zh/index.html'
       - 'about/index.html'
       - 'robots.txt'
       - 'privacy.html'
@@ -43,6 +46,9 @@ jobs:
               "https://$HOST/faq/",
               "https://$HOST/global/",
               "https://$HOST/zh/",
+              "https://$HOST/global/ja/",
+              "https://$HOST/global/zh-tw/",
+              "https://$HOST/global/zh/",
               "https://$HOST/about/",
               "https://$HOST/llms.txt"
             ]

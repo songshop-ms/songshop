@@ -1,366 +1,1835 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<!-- [Meta Pixel Code] same pixel as main site -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1885392752224522');fbq('track','PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1"/></noscript>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZKV0GH8JN"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0ZKV0GH8JN');</script>
+    <meta charset="UTF-8">
+    <script>
+    /* 언어 자동 전환 (픽셀·GA보다 먼저). 직접 고른 언어(ss_lang)가 브라우저 언어보다 우선. ?nolang 이면 이동 없음.
+       검색 크롤러는 영어 환경이라 /global/ 과 메인에 그대로 머문다. */
+    (function(){try{
+      var q=location.search; if(/[?&]nolang(=|&|$)/.test(q)) return;
+      var here='en', map={ko:'/',en:'/global/',zh:'/global/zh/','zh-tw':'/global/zh-tw/',ja:'/global/ja/'};
+      var saved=null; try{saved=localStorage.getItem('ss_lang');}catch(e){}
+      var t=null;
+      if(saved && map[saved]){ t=saved; }
+      else{
+        var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+        if(l.indexOf('ja')===0) t='ja';
+        else if(/^zh-(tw|hk|mo|hant)/.test(l)) t='zh-tw';
+        else if(l.indexOf('zh')===0) t='zh';
+        else if(l.indexOf('ko')===0) t='ko';
+        else if(here==='ko' && /[?&]utm_campaign=gbp(&|$)/.test(q)) t='en';
+      }
+      if(t && t!==here) location.replace(map[t]+q+location.hash);
+    }catch(e){}})();
+    </script>
+    <!-- [Meta Pixel Code] -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1F1D1A">
-<title>Nano Brows in Gangneung, Korea | SONGSHOP</title>
-<meta name="description" content="Nano brows (hair-stroke brows) in Gangneung, Korea. Gentle on skin, lasts about 3 years. Send us a brow photo for a free recommendation.">
-<link rel="canonical" href="https://www.songshopbysong.com/global/">
-<meta property="og:title" content="Nano Brows in Gangneung | SONGSHOP">
-<meta property="og:description" content="Hair-stroke nano brows by a 7-year artist. Send a brow photo for a free recommendation.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://www.songshopbysong.com/global/">
-<meta property="og:site_name" content="SONGSHOP">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://www.songshopbysong.com/global/img/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Healed hair-stroke nano brow by SONGSHOP">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="ko" href="https://www.songshopbysong.com/">
-<link rel="alternate" hreflang="en" href="https://www.songshopbysong.com/global/">
-<link rel="alternate" hreflang="zh-Hans" href="https://www.songshopbysong.com/zh/">
-<link rel="alternate" hreflang="x-default" href="https://www.songshopbysong.com/">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebPage",
-      "@id": "https://www.songshopbysong.com/global/#webpage",
-      "url": "https://www.songshopbysong.com/global/",
-      "name": "Nano Brows in Gangneung, Korea | SONGSHOP",
-      "inLanguage": "en",
-      "about": { "@id": "https://www.songshopbysong.com/global/#service" },
-      "primaryImageOfPage": "https://www.songshopbysong.com/global/img/og.jpg",
-      "dateModified": "2026-12-01"
-    },
-    {
-      "@type": "Service",
-      "@id": "https://www.songshopbysong.com/global/#service",
-      "name": "Nano brows (hair-stroke brows)",
-      "serviceType": "Semi-permanent eyebrows",
-      "description": "Hair-stroke nano brows drawn one hair at a time by machine puncture rather than cutting. Takes up to 3 hours, lasts about 3 years, and you can wash your face the same day.",
-      "provider": {
-        "@type": "Organization",
-        "@id": "https://www.songshopbysong.com/#organization",
-        "name": "SONGSHOP",
-        "url": "https://www.songshopbysong.com/",
-        "founder": { "@type": "Person", "name": "Song Min Seong", "alternateName": "송민성" },
-        "address": [
-          { "@type": "PostalAddress", "addressLocality": "Gangneung", "addressRegion": "Gangwon", "addressCountry": "KR" },
-          { "@type": "PostalAddress", "addressLocality": "Songpa-gu (Jamsil)", "addressRegion": "Seoul", "addressCountry": "KR" }
-        ],
-        "sameAs": ["https://www.instagram.com/__songshop/"]
-      },
-      "areaServed": ["Gangneung", "Seoul"]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Will it hurt?", "acceptedAnswer": { "@type": "Answer", "text": "Almost not. We use numbing cream, so most guests feel very little." } },
-        { "@type": "Question", "name": "How is it different from microblading?", "acceptedAnswer": { "@type": "Answer", "text": "Microblading cuts the skin to make strokes. Nano brows use a puncture method, so there’s less damage to your skin." } },
-        { "@type": "Question", "name": "How long does it last?", "acceptedAnswer": { "@type": "Answer", "text": "About 3 years." } },
-        { "@type": "Question", "name": "How long does it take?", "acceptedAnswer": { "@type": "Answer", "text": "Hair-stroke brows take up to 3 hours." } },
-        { "@type": "Question", "name": "Can I wash my face afterwards?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. With nano brows you can wash your face the same day." } }
-      ]
-    }
-  ]
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    fbq('init', '1885392752224522');
+    fbq('track', 'PageView');
+    </script>
+
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- [End Meta Pixel Code] -->
+
+    <!-- GA4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0ZKV0GH8JN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-0ZKV0GH8JN');
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#8E7C68">
+
+    <!-- SEO -->
+    <title>Korean Eyebrow Tattoo in Seoul (Jamsil) & Gangneung | SONGSHOP</title>
+    <meta name="description" content="Semi-permanent brows in Jamsil (Seoul) and Gangneung, Korea. The director, with 7+ years and 3,000+ treatments, designs and performs every one: natural brows, nano brows, men's brows, old tattoo cover-up, scalp micropigmentation. By appointment, 10:00-22:00 daily.">
+    <link rel="canonical" href="https://www.songshopbysong.com/global/">
+    <link rel="alternate" hreflang="ko" href="https://www.songshopbysong.com/">
+    <link rel="alternate" hreflang="en" href="https://www.songshopbysong.com/global/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.songshopbysong.com/global/zh/">
+    <link rel="alternate" hreflang="zh-Hant" href="https://www.songshopbysong.com/global/zh-tw/">
+    <link rel="alternate" hreflang="ja" href="https://www.songshopbysong.com/global/ja/">
+    <link rel="alternate" hreflang="x-default" href="https://www.songshopbysong.com/global/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Korean Eyebrow Tattoo in Seoul (Jamsil) & Gangneung | SONGSHOP">
+    <meta property="og:description" content="Semi-permanent brows in Jamsil (Seoul) and Gangneung, Korea. The director, with 7+ years and 3,000+ treatments, designs and performs every one: natural brows, nano brows, men's brows, old tattoo cover-up, scalp micropigmentation. By appointment, 10:00-22:00 daily.">
+    <meta property="og:url" content="https://www.songshopbysong.com/global/">
+    <meta property="og:image" content="https://www.songshopbysong.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Korean Eyebrow Tattoo in Seoul (Jamsil) & Gangneung | SONGSHOP">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="SONGSHOP 송샵">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Korean Eyebrow Tattoo in Seoul (Jamsil) & Gangneung | SONGSHOP">
+    <meta name="twitter:description" content="Semi-permanent brows in Jamsil (Seoul) and Gangneung, Korea. The director, with 7+ years and 3,000+ treatments, designs and performs every one: natural brows, nano brows, men's brows, old tattoo cover-up, scalp micropigmentation. By appointment, 10:00-22:00 daily.">
+    <meta name="twitter:image" content="https://www.songshopbysong.com/og-image.jpg">
+
+    <!-- 파비콘 · 홈화면 아이콘 -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+
+    <!-- 성능: 외부 도메인 조기 연결 + 첫 화면(LCP) 자원 선로드 -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="/hero-poster.webp" fetchpriority="high">
+
+    <!-- 폰트 & 아이콘 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* ========== 디자인 시스템 ========== */
+        :root {
+            --primary-color: #8E7C68;
+            --primary-dark: #6D5E4D;
+            --bg-color: #FDFBF9;
+            --white: #FFFFFF;
+            --text-main: #2C2C2C;
+            --text-sub: #555555;
+            --naver-green: #03C75A;
+            --kakao-yellow: #FEE500;
+            --gold: #C9A96E;
+            --ink: #141210;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Pretendard', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            word-break: normal; line-break: strict;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .noise-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 9998; opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        h1, h2, h3, .serif-font { font-family: 'Gowun Batang', serif; letter-spacing: -0.03em; }
+        a { text-decoration: none; color: inherit; }
+        img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; width: 100%; }
+        .section-padding { padding: 100px 0; position: relative; z-index: 2; }
+        .text-center { text-align: center; }
+
+
+        /* ══════ 가격 3단표 ══════ */
+
+        /* 가운데 카드 강조 */
+
+        .price-foot {
+            margin-top: 30px; text-align: center; font-size: 0.88rem;
+            color: #8A8A8A; line-height: 1.8;
+        }
+        .price-foot b { color: var(--text-sub); font-weight: 600; }
+        @media (max-width: 768px) {
+        }
+
+        @media (max-width: 768px) {
+            .t-long, .b-long { display: none; }
+        }
+
+
+        /* ══════ 가격 안내 ══════ */
+
+        @media (max-width: 768px) {
+        }
+
+
+        /* ══════ 가격 안내 ══════ */
+        .price-section { background: var(--bg-color); }
+        .price-main {
+            margin-top: 40px; background: var(--white); border: 2px solid var(--primary-color);
+            border-radius: 8px; padding: 36px 30px 28px; text-align: center;
+            box-shadow: 0 14px 44px rgba(142,124,104,0.14);
+        }
+        .price-main .cap {
+            font-size: 0.72rem; letter-spacing: 0.2em; font-weight: 700;
+            color: var(--primary-color); margin-bottom: 14px;
+        }
+        .price-list { font-size: 0.92rem; color: #9A9086; }
+        .price-list s { color: #B8AFA4; }
+        .price-cond {
+            display: inline-flex; align-items: center; gap: 6px; margin: 9px 0 4px;
+            padding: 6px 14px; background: var(--kakao-yellow); border-radius: 20px;
+            font-size: 0.8rem; font-weight: 700; color: #3C1E1E;
+        }
+        .price-amt {
+            font-family: 'Gowun Batang', serif; font-size: 3rem; font-weight: 700;
+            color: var(--text-main); line-height: 1.1; margin: 4px 0 16px;
+        }
+        .price-amt .won { font-size: 1.1rem; font-weight: 400; color: var(--text-sub); }
+        .price-inc {
+            display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 7px 18px;
+            padding: 12px 22px; background: #F7F3ED; border-radius: 30px;
+            font-size: 0.87rem; color: var(--text-sub); margin-bottom: 32px;
+        }
+        .price-inc b { color: var(--text-main); font-weight: 600; }
+
+        .feel-q { font-size: 0.96rem; color: var(--text-main); font-weight: 600; margin-bottom: 15px; }
+        .feel-picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .feel {
+            border: 1px solid #E3D9CB; background: #FCFAF7; border-radius: 7px;
+            padding: 0 0 13px; cursor: pointer; text-align: center; position: relative;
+            overflow: hidden; transition: border-color .25s ease, background .25s ease, transform .25s ease;
+        }
+        .feel:hover { border-color: var(--primary-color); transform: translateY(-2px); }
+        .feel .fimg { overflow: hidden; background: #EFE9E1; }
+        .feel .fimg img {
+            width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block;
+            transform: scale(1);
+            transition: transform .5s ease;
+        }
+        .feel.on { border: 2px solid var(--primary-color); background: #F6F0E7; }
+        .feel.on .fimg img { transform: scale(1.05); }
+        .feel .fname {
+            font-size: 1rem; font-weight: 700; color: var(--text-main);
+            font-family: 'Gowun Batang', serif; margin: 12px 0 4px;
+            transition: color .25s ease;
+        }
+        .feel.on .fname { color: var(--primary-dark); }
+        .feel .fdesc { font-size: 0.78rem; color: #8A8A8A; line-height: 1.5; padding: 0 6px; }
+        .feel .pick {
+            position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+            background: rgba(109,94,77,0.92); color: #fff; font-size: 0.62rem;
+            font-weight: 700; padding: 4px 11px; border-radius: 20px; white-space: nowrap;
+            backdrop-filter: blur(2px);
+        }
+
+        .feel-detail {
+            margin: 20px 0 6px; padding: 15px 20px; background: #F7F3ED;
+            border-radius: 6px; font-size: 0.92rem; color: var(--text-sub);
+            opacity: 1; transition: opacity .28s ease;
+        }
+        .feel-detail.fading { opacity: 0; }
+        .feel-detail .k { color: #9A9086; margin-right: 8px; }
+        .feel-detail b { color: var(--text-main); font-weight: 700; }
+        .keep-note { font-size: 0.8rem; color: #A79D92; margin: 0 0 22px; line-height: 1.6; }
+
+        .price-cta {
+            display: block; text-align: center; padding: 17px; border-radius: 5px;
+            background: var(--kakao-yellow); color: #3C1E1E; font-size: 1rem;
+            font-weight: 700; text-decoration: none; transition: background .2s ease;
+        }
+        .price-cta:hover { background: #F5DC00; }
+
+        @media (max-width: 768px) {
+            .price-main { padding: 28px 16px 22px; margin-top: 30px; }
+            .price-amt { font-size: 2.5rem; }
+            .price-inc { padding: 11px 15px; font-size: 0.8rem; gap: 5px 12px;
+                margin-bottom: 26px; border-radius: 12px; }
+            .feel-picker { gap: 8px; }
+            .feel { padding-bottom: 11px; }
+            .feel .fname { font-size: 0.86rem; margin: 9px 0 3px; }
+            .feel .fdesc { font-size: 0.67rem; line-height: 1.42; padding: 0 3px; }
+            .feel .pick { font-size: 0.55rem; padding: 3px 7px; top: 6px; }
+            .feel-detail { font-size: 0.85rem; padding: 13px 14px; margin: 16px 0 6px; }
+            .price-cta { padding: 15px; font-size: 0.94rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .feel, .feel .fimg img, .feel-detail { transition: none !important; }
+        }
+
+        @media (max-width: 768px) {
+        }
+        @media (prefers-reduced-motion: reduce) {
+        }
+
+
+
+
+        /* ══════ 극사실 눈썹 (별도 등급) ══════ */
+        .price-premium {
+            margin-top: 14px; background: var(--white); border: 1px solid #E3D9CB;
+            border-radius: 8px; overflow: hidden; display: grid;
+            grid-template-columns: 270px 1fr; align-items: stretch;
+            transition: border-color .25s ease, box-shadow .25s ease;
+        }
+        .price-premium:hover { border-color: var(--gold); box-shadow: 0 10px 30px rgba(201,169,110,0.14); }
+        .pv-img { overflow: hidden; background: #EFE9E1; }
+        .pv-img img {
+            width: 100%; height: 100%; object-fit: cover; display: block;
+            transition: transform .55s ease;
+        }
+        .price-premium:hover .pv-img img { transform: scale(1.04); }
+
+        .pv-body {
+            padding: 24px 26px; display: flex; align-items: center;
+            justify-content: space-between; gap: 24px; flex-wrap: wrap;
+        }
+        .pv-l { flex: 1 1 260px; text-align: left; }
+        .pv-tier {
+            font-size: 0.66rem; letter-spacing: 0.18em; font-weight: 700;
+            color: var(--gold); margin-bottom: 7px;
+        }
+        .pv-name {
+            font-family: 'Gowun Batang', serif; font-size: 1.35rem; font-weight: 700;
+            color: var(--text-main); margin-bottom: 4px; line-height: 1.35;
+        }
+        .pv-lead { font-size: 0.9rem; color: var(--primary-dark); font-weight: 600; margin-bottom: 8px; }
+        .pv-desc { font-size: 0.86rem; color: var(--text-sub); line-height: 1.7; margin-bottom: 14px; }
+        .pv-spec {
+            display: flex; flex-wrap: wrap; gap: 6px 14px;
+            padding-top: 12px; border-top: 1px solid #F0E9DF;
+            font-size: 0.84rem; color: var(--text-sub);
+        }
+        .pv-spec b { color: var(--text-main); font-weight: 600; }
+
+        .pv-r { flex: 0 0 auto; text-align: right; min-width: 160px; }
+        .pv-was { font-size: 0.84rem; color: #A79D92; }
+        .pv-was s { color: #B8AFA4; }
+        .pv-cond {
+            display: inline-flex; align-items: center; gap: 5px; margin: 6px 0 3px;
+            padding: 4px 11px; background: var(--kakao-yellow); border-radius: 20px;
+            font-size: 0.7rem; font-weight: 700; color: #3C1E1E; white-space: nowrap;
+        }
+        .pv-amt {
+            font-family: 'Gowun Batang', serif; font-size: 2rem; font-weight: 700;
+            color: var(--text-main); line-height: 1.1; margin-bottom: 12px;
+        }
+        .pv-amt .won { font-size: 0.85rem; font-weight: 400; color: var(--text-sub); }
+        .pv-cta {
+            display: inline-block; padding: 12px 22px; border-radius: 4px;
+            background: #F4EFE8; color: var(--primary-dark); font-size: 0.88rem;
+            font-weight: 600; text-decoration: none; white-space: nowrap;
+            transition: background .2s ease;
+        }
+        .pv-cta:hover { background: #EBE3D8; }
+
+        @media (max-width: 768px) {
+            .price-premium { grid-template-columns: 1fr; }
+            .pv-img img { aspect-ratio: 3/2; height: auto; }
+            .pv-body { padding: 20px 18px; gap: 16px; }
+            .pv-l { flex: 1 1 100%; }
+            .pv-name { font-size: 1.22rem; }
+            .pv-r { width: 100%; text-align: left; display: flex;
+                align-items: flex-end; justify-content: space-between; gap: 12px; }
+            .pv-amt { margin-bottom: 0; }
+            .pv-cta { padding: 11px 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .price-premium, .pv-img img { transition: none !important; }
+        }
+
+        /* Ambient Blob */
+        #blob-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+        .ambient-shape {
+            position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.5;
+            animation: breathing 6s ease-in-out infinite alternate;
+        }
+        @keyframes breathing { 0% { transform: scale(0.95); } 100% { transform: scale(1.05); } }
+        .shape-1 { top: -10%; left: -20%; width: 70vw; height: 70vw; background: radial-gradient(circle, rgba(142,124,104,0.15) 0%, rgba(255,255,255,0) 70%); }
+        .shape-2 { bottom: 10%; right: -20%; width: 80vw; height: 80vw; background: radial-gradient(circle, rgba(200,180,160,0.12) 0%, rgba(255,255,255,0) 70%); }
+
+        .section-title {
+            font-size: 2rem; margin-bottom: 10px; font-weight: 700; color: #1a1a1a;
+            display: inline-block; position: relative;
+        }
+        .title-line {
+            display: block; width: 0; height: 1px; background: var(--primary-color);
+            margin: 0 auto 10px auto; transition: width 1.2s; opacity: 0.6;
+        }
+        .reveal.active .title-line { width: 50px; }
+        .section-desc { color: var(--text-sub); margin-bottom: 40px; font-size: 1rem; font-weight: 300; }
+
+        /* Animation */
+        .reveal { opacity: 0; transform: translateY(30px); filter: blur(5px); transition: 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); filter: blur(0); }
+        .stagger-wrap .stagger-item { opacity: 0; transform: translateY(20px); transition: 0.8s ease; }
+        .stagger-wrap.active .stagger-item { opacity: 1; transform: translateY(0); }
+        .stagger-wrap.active .stagger-item:nth-child(1) { transition-delay: 0.1s; }
+        .stagger-wrap.active .stagger-item:nth-child(2) { transition-delay: 0.2s; }
+        .stagger-wrap.active .stagger-item:nth-child(3) { transition-delay: 0.3s; }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            background-color: #111;
+            height: 100vh; height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            min-height: -webkit-fill-available;
+        }
+        #hero-video { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.6) 80%, rgba(0,0,0,0.9) 100%);
+            z-index: 1; pointer-events: none;
+        }
+        .hero-content {
+            width: 100%; max-width: 800px; z-index: 2; position: relative;
+            padding: 0 20px; margin-bottom: 12vh; display: flex; flex-direction: column; gap: 10px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        .hero h1 { font-family: 'Gowun Batang', serif; font-size: 1.7rem; line-height: 1.4; margin: 0; font-weight: 400; letter-spacing: -0.02em; }
+        .hero-sub { font-family: 'Gowun Batang', serif; font-size: 1.05rem; color: rgba(255,255,255,0.85); margin-top: 5px; font-weight: 400; }
+        .hero-brand { font-weight: 600; font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 3px; margin-top: 25px; text-transform: uppercase; }
+        .scroll-indicator {
+            position: absolute; bottom: calc(30px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+            z-index: 10; color: rgba(255,255,255,0.7); font-size: 0.8rem;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            cursor: pointer; padding: 20px; pointer-events: auto;
+            animation: bounce 2s infinite ease-in-out;
+        }
+        .scroll-indicator span { font-size: 0.7rem; letter-spacing: 2px; font-weight: 300; }
+        @keyframes bounce { 0%,100% { transform: translate(-50%,0); } 50% { transform: translate(-50%,10px); } }
+
+        /* ══════════════════════════════════════════
+           시술자 : 경력  (/men authority 구조)
+           ══════════════════════════════════════════ */
+        .auth-section { position: relative; z-index: 2; background: var(--ink); color: #fff; padding: 90px 0 100px; }
+
+        .creds-band { position: relative; width: 100%; margin: 34px 0 4px; overflow: hidden; aspect-ratio: 1080/1078; max-height: 560px; }
+        .creds-band .ph {
+            position: absolute; inset: 0;
+            background-image: url('/mix.webp');
+            background-size: cover; background-position: center 18%; background-repeat: no-repeat;
+            filter: grayscale(0.34) contrast(1.04);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 20%, #000 62%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, #000 20%, #000 62%, rgba(0,0,0,0) 100%);
+        }
+        .creds-band .ph::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to bottom,
+                rgba(20,18,16,0.62) 0%, rgba(20,18,16,0.24) 30%, rgba(20,18,16,0.34) 62%, rgba(20,18,16,0.92) 100%);
+        }
+        .creds-band .stamp {
+            position: absolute; left: 0; bottom: 14px; z-index: 2;
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.66rem; letter-spacing: 0.2em; font-weight: 700; color: var(--gold);
+        }
+        .creds-band .stamp em { font-style: normal; font-size: 0.72rem; letter-spacing: 0.02em; font-weight: 400; color: rgba(255,255,255,0.55); }
+
+        .stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(255,255,255,0.14); padding: 22px 0 26px; }
+        .stats > div + div { border-left: 1px solid rgba(255,255,255,0.14); }
+        .stat-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .stat-number-wrap { display: flex; align-items: baseline; gap: 2px; }
+        .stat-number { font-size: 2.2rem; font-weight: 700; color: #fff; line-height: 1; letter-spacing: -0.04em; }
+        .stat-suffix { font-size: 1.1rem; font-weight: 700; color: var(--gold); line-height: 1; }
+        .stat-item p { font-size: 0.72rem; color: rgba(255,255,255,0.6); letter-spacing: 0.1em; font-weight: 300; }
+
+        .rec { display: block; padding: 18px 2px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+        .rec-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 7px; }
+        .rec-cat { font-size: 0.62rem; letter-spacing: 0.26em; font-weight: 700; color: var(--gold); }
+        .rec-result { font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.7); }
+        .rec-title { font-size: 1.06rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; color: #fff; }
+        .rec-sub { display: block; margin-top: 5px; font-size: 0.78rem; font-weight: 300; color: rgba(255,255,255,0.55); }
+        .rec:last-of-type { border-bottom: none; }
+
+        .auth-note {
+            margin-top: 34px; padding-left: 18px; border-left: 2px solid var(--gold);
+            font-family: 'Gowun Batang', serif; font-size: 1.02rem; line-height: 1.85; color: rgba(255,255,255,0.9);
+        }
+        .auth-note span {
+            display: block; margin-top: 14px; font-family: 'Pretendard', sans-serif;
+            font-size: 0.82rem; letter-spacing: 0.06em; color: rgba(255,255,255,0.55);
+        }
+        @media (min-width: 768px) {
+            .creds-band { aspect-ratio: auto; height: 430px; margin-top: 40px; }
+            .creds-band .ph { background-position: center 22%; }
+            .rec { padding: 20px 2px; }
+            .rec-title { font-size: 1.2rem; }
+        }
+        @media (min-width: 860px) { .auth-section { padding: 110px 0 120px; } }
+
+        /* Portfolio */
+        .scroll-wrapper { margin-left: -20px; margin-right: -20px; width: calc(100% + 40px); }
+        .horizontal-scroll {
+            display: flex; overflow-x: auto; gap: 15px;
+            padding: 10px 20px 50px 20px; scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+        .horizontal-scroll::-webkit-scrollbar { display: none; }
+        .horizontal-scroll::after { content: ''; display: block; flex: 0 0 20px; }
+        .portfolio-card-wrap {
+            min-width: 80vw; aspect-ratio: 3/4; flex: 0 0 auto; scroll-snap-align: center;
+            position: relative; perspective: 1000px;
+        }
+        @media (min-width: 768px) { .portfolio-card-wrap { min-width: 300px; height: 400px; } }
+        .portfolio-card {
+            width: 100%; height: 100%; border-radius: 8px; overflow: hidden; background-color: #eee;
+            position: relative; transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.2,0.8,0.2,1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .portfolio-card.is-flipped-ani { transform: rotateY(10deg) scale(0.98); }
+        .ba-image { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transition: opacity 0.4s; pointer-events: none; }
+        .img-before { z-index: 1; }
+        .img-after { z-index: 2; opacity: 1; }
+        .portfolio-card.showing-before .img-after { opacity: 0; }
+        .ba-label {
+            position: absolute; top: 15px; left: 15px; background: rgba(0,0,0,0.6); color: white;
+            padding: 3px 10px; font-size: 0.75rem; border-radius: 20px; z-index: 10; backdrop-filter: blur(4px);
+        }
+        .guide-overlay {
+            position: absolute; bottom: 15px; right: 15px; color: rgba(255,255,255,0.9); z-index: 10;
+            font-size: 0.8rem; pointer-events: none; display: flex; align-items: center; gap: 5px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+        }
+        .guide-overlay i { animation: touchAni 2s infinite; }
+        @keyframes touchAni { 0%,100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+        .more-card {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background-color: #222; color: white; border-radius: 8px;
+            min-width: 80vw; aspect-ratio: 3/4; flex: 0 0 auto; scroll-snap-align: center;
+        }
+        .more-text { text-align: center; font-family: 'Gowun Batang', serif; font-size: 1.1rem; line-height: 1.4; }
+        @media (min-width: 768px) { .more-card { min-width: 300px; height: 400px; } }
+
+        /* Blog Reviews */
+        .blog-section { background-color: var(--white); }
+        .blog-item {
+            min-width: 280px; width: 75vw; max-width: 350px; flex: 0 0 auto; scroll-snap-align: center;
+            display: flex; flex-direction: column; background: white; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06); border: 1px solid #f5f5f5;
+        }
+        @media (min-width: 768px) { .blog-item { min-width: 300px; width: auto; } }
+        .blog-thumb { width: 100%; height: 180px; overflow: hidden; border-bottom: 1px solid #eee; }
+        .blog-content { padding: 20px; display: flex; flex-direction: column; height: 100%; }
+        .blog-meta { font-size: 0.7rem; color: var(--primary-color); font-weight: 700; margin-bottom: 8px; }
+        .blog-title { font-size: 1.05rem; font-weight: 700; line-height: 1.4; margin-bottom: 10px; color: #222; word-break: normal; line-break: strict; }
+        .blog-desc { font-size: 0.85rem; color: #666; line-height: 1.5; margin-bottom: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .blog-link { font-size: 0.8rem; font-weight: 600; color: #333; margin-top: auto; display: flex; align-items: center; }
+        .naver-icon { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; background-color: var(--naver-green); color: white; font-weight: 800; font-size: 9px; border-radius: 2px; margin-right: 6px; }
+
+        /* Consultation Process */
+        .process-section { background-color: transparent; }
+        .process-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+        @media (min-width: 768px) { .process-grid { grid-template-columns: repeat(3, 1fr); } }
+        .process-item {
+            position: relative; height: 320px; border-radius: 8px; overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); background-color: #ddd;
+        }
+        @media (min-width: 768px) { .process-item { height: 450px; } }
+        .process-bg { width: 100%; height: 100%; transition: transform 0.7s ease; }
+        .process-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.85), rgba(0,0,0,0.4) 60%, rgba(0,0,0,0));
+            padding: 60px 24px 30px 24px; color: white;
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+        .step-num { font-family: 'Gowun Batang', serif; font-size: 2.5rem; opacity: 0.4; margin-bottom: -5px; line-height: 1; }
+        .step-title { font-family: 'Gowun Batang', serif; font-size: 1.3rem; margin-bottom: 8px; font-weight: 400; }
+        .step-desc { font-size: 0.9rem; opacity: 0.95; line-height: 1.5; font-weight: 300; }
+
+        /* 스타일 퀴즈 */
+        .result-icon {
+            width: 60px; height: 60px; border-radius: 50%;
+            background: linear-gradient(135deg, #FDF6E3, #F9EBC8);
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--gold);
+        }
+        .result-title { font-family: 'Gowun Batang', serif; font-size: 1.3rem; font-weight: 700; color: #1a1a1a; }
+        .result-desc { font-size: 0.9rem; color: #666; line-height: 1.6; }
+        .result-cta {
+            display: inline-flex; align-items: center; gap: 8px; margin-top: 10px;
+            padding: 14px 28px; background: var(--primary-color); color: white;
+            border-radius: 50px; font-size: 0.9rem; font-weight: 600; transition: all 0.3s;
+        }
+        .result-cta:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .result-retry {
+            background: none; border: none; color: #aaa; font-size: 0.8rem;
+            cursor: pointer; display: flex; align-items: center; gap: 5px; margin-top: 5px;
+        }
+        .result-retry:hover { color: #666; }
+
+        /* 결과 코드 */
+        .result-code {
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            background: linear-gradient(135deg, #FDF6E3, #F7EDD8);
+            border: 1px solid #EADCC0; border-radius: 12px;
+            padding: 16px 20px; margin-top: 4px; width: 100%; max-width: 300px;
+        }
+        .result-code .code-label { font-size: 0.72rem; color: #A38B5E; letter-spacing: 1.5px; font-weight: 600; }
+        .result-code .code-value {
+            font-family: 'Gowun Batang', serif; font-size: 1.6rem; font-weight: 700;
+            color: #8A6D3B; letter-spacing: 3px; line-height: 1.2;
+        }
+
+        /* 복사 버튼 */
+        .copy-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            width: 100%; max-width: 300px; margin-top: 4px;
+            padding: 13px 20px; border-radius: 50px; cursor: pointer;
+            background: #FFFFFF; border: 1px solid var(--primary-color); color: var(--primary-color);
+            font-family: 'Pretendard', sans-serif; font-size: 0.88rem; font-weight: 600;
+            transition: all 0.25s;
+        }
+        .copy-btn:hover { background: #F7F3EE; }
+        .copy-btn.done { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+
+        .capture-guide {
+            font-size: 0.82rem; color: #8a8a8a; line-height: 1.6;
+            font-weight: 400; margin-top: 2px;
+        }
+        .capture-guide b { color: #B8955A; font-weight: 600; }
+
+        /* FAQ */
+        .faq-item { border-bottom: 1px solid #eee; }
+        .faq-question {
+            padding: 20px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-size: 1rem; color: #333;
+        }
+        .faq-question i { color: var(--primary-color); margin-left: 10px; font-size: 0.9rem; transition: 0.4s; }
+        .faq-answer {
+            max-height: 0; overflow: hidden; transition: max-height 0.4s ease, opacity 0.4s; opacity: 0;
+            color: var(--text-sub); font-size: 0.9rem; line-height: 1.6;
+        }
+        .faq-item.active .faq-answer { opacity: 1; }
+        .faq-item.active .faq-question i { transform: rotate(45deg); }
+
+        footer { padding: 50px 0 100px 0; background: white; border-top: 1px solid #f0f0f0; text-align: center; color: #aaa; font-size: 0.75rem; }
+        footer .biz-info { margin-bottom: 6px; word-break: normal; line-break: strict; line-height: 1.7; }
+        footer .biz-info span { white-space: nowrap; }
+
+        /* 매장 안내 */
+        .store-info { margin-bottom: 40px; }
+        .store-info-title {
+            font-size: 1.05rem; font-weight: 700; color: #1a1a1a;
+            margin-bottom: 24px; letter-spacing: -0.03em;
+        }
+        .store-grid {
+            display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+        .store-card {
+            flex: 1 1 260px; max-width: 340px;
+            border: 1px solid #ededed; border-radius: 10px;
+            padding: 22px 20px; text-align: left; background: var(--bg-color);
+        }
+        .store-card h3 {
+            font-size: 0.95rem; font-weight: 700; color: var(--primary-color);
+            margin-bottom: 10px; letter-spacing: -0.03em;
+        }
+        .store-card p { font-size: 0.82rem; color: var(--text-sub); line-height: 1.7; margin: 0; }
+        .store-card .store-hours { color: var(--text-main); font-weight: 500; margin-top: 6px; }
+        .store-note { font-size: 0.78rem; color: var(--text-sub); line-height: 1.7; }
+        @media (max-width: 600px) {
+            .store-grid { flex-direction: column; align-items: stretch; }
+            /* column 방향에서는 flex-basis가 높이로 적용되므로 auto 로 되돌린다 */
+            .store-card { flex: 0 0 auto; max-width: none; }
+        }
+
+        /* Floating Bar */
+        .floating-bar {
+            position: fixed; bottom: 0; left: 0; width: 100%;
+            background: var(--white); height: 60px;
+            display: flex; z-index: 9999;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+            transform: translateY(100%); transition: transform 0.5s ease;
+        }
+        .floating-bar.visible { transform: translateY(0); }
+        .float-btn { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+        .btn-insta { background: var(--white); color: #333; }
+        .btn-insta i { margin-right: 6px; font-size: 1.1rem; background: -webkit-linear-gradient(#f09433, #dc2743, #bc1888); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-inquiry { background: var(--primary-color); color: white; }
+        .btn-inquiry i { margin-right: 8px; font-size: 1.1rem; color: var(--kakao-yellow); }
+
+        /* 모바일 대응 */
+        @media (max-width: 768px) {
+            .section-padding { padding: 70px 0; }
+            .section-title { font-size: 1.6rem; }
+            .process-overlay { padding: 40px 20px 25px 20px; }
+            .shape-1, .shape-2 { opacity: 0.4; }
+            .hero-content { margin-bottom: 18vh; gap: 6px; }
+            .hero h1 { font-size: 1.4rem; line-height: 1.35; }
+            .hero-sub { font-size: 0.95rem; }
+            .hero-brand { margin-top: 20px; font-size: 0.65rem; }
+            .scroll-indicator { bottom: calc(50px + env(safe-area-inset-bottom)); }
+
+            .stat-number { font-size: 2rem; }
+            .stat-suffix { font-size: 1.05rem; }
+            .rec { padding: 17px 2px 19px; }
+            .rec-title { font-size: 1.05rem; }
+            .rec-sub { font-size: 0.74rem; }
+            .capture-guide { font-size: 0.78rem; }
+        }
+
+        /* ══════════════════════════════════════════
+           증거 : 결  (히어로 직후 기술 섹션)
+           ══════════════════════════════════════════ */
+        .proof-section { position: relative; z-index: 2; background: var(--ink); color: #fff; padding: 90px 0 100px; }
+        .dk-rule { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+        .dk-rule .k { font-size: 0.66rem; letter-spacing: 0.24em; font-weight: 700; color: var(--gold); white-space: nowrap; }
+        .dk-rule .l { flex: 1; height: 1px; background: rgba(255,255,255,0.2); }
+        .dk-h { font-family: 'Gowun Batang', serif; font-size: 1.6rem; line-height: 1.4; font-weight: 700; margin-bottom: 14px; color: #fff; }
+        .dk-h em { font-style: normal; color: var(--gold); }
+        .dk-lede { font-size: 0.98rem; color: rgba(255,255,255,0.66); font-weight: 300; }
+
+        .proof-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 32px; }
+        .proof-media { position: relative; background: #000; overflow: hidden; border-radius: 4px; margin: 0; }
+        .proof-media video { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
+        .proof-badge {
+            position: absolute; top: 8px; left: 8px; z-index: 3;
+            display: flex; align-items: center; gap: 5px;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); color: #fff;
+            font-size: 0.6rem; font-weight: 700; letter-spacing: 0.12em; padding: 4px 8px; border-radius: 2px;
+        }
+        @media (min-width: 640px) {
+            .proof-badge { top: 12px; left: 12px; gap: 7px; font-size: 0.66rem; letter-spacing: 0.16em; padding: 6px 11px; }
+        }
+        .proof-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: proofLive 1.6s ease-in-out infinite; }
+        @keyframes proofLive { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+        .proof-note { margin-top: 13px; }
+        .proof-note-tag {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.66rem; font-weight: 700; letter-spacing: 0.16em; color: var(--gold);
+        }
+        .proof-note-tag i { font-size: 0.38rem; }
+        .proof-note p { margin-top: 7px; font-size: 0.78rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+        .look { border-top: 1px solid rgba(255,255,255,0.14); margin-top: 34px; }
+        .look-i { padding: 18px 2px; border-bottom: 1px solid rgba(255,255,255,0.14); }
+        .look-i h3 { font-family: 'Pretendard', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; display: flex; gap: 10px; align-items: baseline; }
+        .look-i h3 span { font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); flex: 0 0 auto; }
+        .look-i p { font-size: 0.87rem; color: rgba(255,255,255,0.6); font-weight: 300; line-height: 1.75; }
+
+        .proof-close { margin-top: 34px; padding: 24px; border-left: 2px solid var(--gold); background: rgba(255,255,255,0.045); font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.9); }
+        .proof-close b { color: #fff; font-weight: 700; }
+
+        /* ── 브라우저 기본 재생 UI 차단 ──────────────────────────────
+           controls 를 쓰지 않는 영상들이다. 그런데 자동재생이 막히면 WebKit 은
+           start-playback 버튼을, 안드로이드 크롬/웹뷰는 overlay-play 버튼을
+           스스로 띄운다. 인스타·페이스북 인앱 브라우저에서 특히 잘 걸린다.
+           재생이 복구되기 전이라도 아이콘은 절대 보이면 안 되므로 전부 숨긴다 */
+        /* 한 줄에 하나씩 쓴다. 콤마로 묶으면 엔진이 모르는 선택자가 하나라도 있을 때
+           규칙 전체가 버려진다 — overlay-play-button 은 Blink 전용, start-playback-button 은
+           WebKit 전용이라, 묶어 두면 한쪽 플랫폼에서 통째로 무효가 된다 */
+        video::-webkit-media-controls { display: none !important; }
+        video::-webkit-media-controls-panel { display: none !important; }
+        video::-webkit-media-controls-play-button { display: none !important; }
+        video::-webkit-media-controls-overlay-play-button { display: none !important; }
+        video::-webkit-media-controls-start-playback-button {
+            display: none !important; -webkit-appearance: none; appearance: none;
+        }
+        video::-internal-media-controls-overlay-cast-button { display: none !important; }
+        video { pointer-events: auto; }
+
+        .proof-media video { cursor: zoom-in; }
+        .proof-media video:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+        .proof-zoom {
+            position: absolute; right: 8px; bottom: 8px; z-index: 3; pointer-events: none;
+            display: inline-flex; align-items: center; gap: 5px;
+            background: rgba(0,0,0,0.58); backdrop-filter: blur(4px); color: rgba(255,255,255,0.92);
+            font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em; padding: 4px 8px; border-radius: 2px;
+        }
+        .proof-zoom i { font-size: 0.62rem; color: var(--gold); }
+
+        /* 확대 보기 오버레이 : .reveal 에 transform 이 걸려 있어
+           섹션 안에서 position:fixed 를 쓰면 뷰포트 기준이 되지 않는다. body 직속으로 둔다 */
+        .vx {
+            position: fixed; inset: 0; z-index: 9999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+            background: rgba(8,7,6,0.94); padding: 20px; cursor: zoom-out;
+            animation: vxIn 0.22s ease;
+        }
+        .vx[hidden] { display: none; }
+        @keyframes vxIn { from { opacity: 0; } to { opacity: 1; } }
+        .vx-media {
+            width: 100%; max-width: 1080px; max-height: 82vh; height: auto;
+            object-fit: contain; background: #000; border-radius: 3px;
+        }
+        .vx-tag {
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; color: var(--gold);
+        }
+        .vx-hint {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.72rem; font-weight: 300; color: rgba(255,255,255,0.45);
+        }
+        @media (prefers-reduced-motion: reduce) { .vx { animation: none; } }
+
+        .checks { margin-top: 30px; }
+        .checks .lab { font-size: 0.66rem; letter-spacing: 0.22em; font-weight: 700; color: var(--gold); margin-bottom: 12px; }
+        .checks ul { list-style: none; display: grid; grid-template-columns: 1fr; gap: 1px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.14); }
+        .checks li { background: var(--ink); padding: 14px 16px; font-size: 0.9rem; color: rgba(255,255,255,0.82); display: flex; gap: 10px; align-items: baseline; font-weight: 300; }
+        .checks li i { color: var(--gold); font-size: 0.55rem; }
+        @media (min-width: 768px) { .checks ul { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 640px) { .proof-duo { gap: 12px; } }
+        @media (min-width: 860px) {
+            .proof-section { padding: 110px 0 120px; }
+            .dk-h { font-size: 2rem; }
+            .look { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 40px; }
+            .look-i { padding: 24px 22px 6px; border-bottom: none; border-left: 1px solid rgba(255,255,255,0.14); }
+            .look-i:first-child { border-left: none; padding-left: 0; }
+            .look-i:last-child { padding-right: 0; }
+        }
+
+    </style>
 <style>
-:root{--paper:#F4F0E8;--paper2:#ECE6DA;--ink:#1F1D1A;--ink2:#5B564E;--line:rgba(31,29,26,.14);--pad:18px;--r:14px}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,video{display:block;width:100%;height:auto}
-.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:-.015em}
-.wrap{max-width:560px;margin:0 auto;padding:0 var(--pad)}
-section{padding:72px 0}
-.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink2);margin-bottom:14px}
-h2{font-size:38px;line-height:1.06;margin-bottom:16px}
-h2 em{font-style:italic}
-.muted{color:var(--ink2)}
-.glass{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;border:0}
-
-/* hero (ref: getcasa.com) */
-.hero{position:relative;padding:0;background:var(--ink);color:#fff;overflow:hidden}
-.hero .vb{position:relative;height:54svh;min-height:340px;max-height:640px;overflow:hidden}
-.hero .vb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
-.hero .vb::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 78%,var(--ink))}
-.nav{position:absolute;z-index:3;top:calc(14px + env(safe-area-inset-top));left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
-.nav .r{display:flex;gap:8px}
-.nav a{display:flex;align-items:center;height:40px;padding:0 16px;border-radius:var(--r);font-size:13px;color:#fff;text-decoration:none;font-weight:500}
-.nav a.solid{background:#fff;color:var(--ink);font-weight:600}
-.hero .in{position:relative;z-index:2;padding:6px var(--pad) calc(84px + env(safe-area-inset-bottom));text-align:center;max-width:560px;margin:0 auto}
-.hero h1{font-size:34px;line-height:1.06}
-.hero h1 em{font-style:italic}
-.hero .sub{font-size:15px;margin-top:12px;color:rgba(255,255,255,.88)}
-.bar{display:flex;align-items:center;gap:12px;margin-top:22px;height:60px;padding:0 18px;border-radius:var(--r);text-decoration:none;font-size:15px;text-align:left}
-.bar svg{width:24px;height:24px;fill:#fff;flex:0 0 auto}
-.bar span{flex:1}
-.bar b{font-weight:500;font-size:20px}
-.hero .fine{font-size:12px;color:rgba(255,255,255,.7);margin-top:12px}
-
-/* ticker */
-.tick{overflow:hidden;background:var(--ink);color:var(--paper);padding:16px 0;white-space:nowrap}
-.tick div{display:inline-block;animation:tk 28s linear infinite;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-style:italic}
-.tick span{margin:0 22px}
-.tick span::before{content:'\2022';margin-right:44px;font-style:normal;opacity:.5}
-@keyframes tk{to{transform:translateX(-50%)}}
-
-/* slider */
-.slider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--pad);scroll-padding-left:var(--pad);margin-top:22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.slider::-webkit-scrollbar{display:none}
-.slide{flex:0 0 86%;max-width:380px;scroll-snap-align:start}
-.slide img{aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);background:var(--paper2)}
-.slide p{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);margin-top:8px}
-.sl-meta{display:flex;justify-content:space-between;max-width:560px;margin:16px auto 0;padding:0 var(--pad);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
-.sl-meta b{color:var(--ink);font-weight:600}
-
-/* how it works cards */
-.cards{display:grid;gap:12px;margin-top:24px}
-.card{background:var(--paper2);border-radius:var(--r);padding:22px 20px}
-.card .n{font-size:12px;letter-spacing:.14em;color:var(--ink2)}
-.card h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;font-weight:500;line-height:1.1;margin:6px 0 8px}
-.card p{font-size:15px;color:var(--ink2)}
-
-/* compare */
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.cmp img{aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
-.cmp h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:500;margin:10px 0 2px}
-.cmp .n h3{font-style:italic}
-.cmp p{font-size:13px;color:var(--ink2);line-height:1.45}
-.spec .r{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:8px;padding:12px 0;border-top:1px solid var(--line);font-size:13px;align-items:baseline}
-.spec{margin-top:20px}.spec .r:last-child{border-bottom:1px solid var(--line)}
-.spec .r span:first-child{color:var(--ink2);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.spec .r b{font-weight:600}
-
-/* dark technique */
-.dark{background:var(--ink);color:var(--paper)}
-.dark .muted,.dark .eyebrow{color:rgba(244,240,232,.66)}
-.vcov{position:relative;margin-top:26px;overflow:hidden;border-radius:var(--r)}
-.vcov video{aspect-ratio:4/5;object-fit:cover}
-.vcov::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 100% 100%,var(--ink) 35%,rgba(31,29,26,0) 100%),linear-gradient(to bottom,rgba(31,29,26,0) 82%,var(--ink))}
-.vid{margin-top:22px;border-radius:var(--r);object-fit:cover}
-.vid.sq{aspect-ratio:1/1}.vid.f{aspect-ratio:4/5}
-.cap{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-top:8px}
-
-/* artist */
-.proof{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
-.proof div{background:var(--paper);border-radius:var(--r);padding:20px 4px;text-align:center}
-.proof b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:42px;font-weight:500;line-height:1}
-.proof span{font-size:12px;color:var(--ink2)}
-.cred{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
-.cred small{display:block;color:var(--ink2);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.ph2{aspect-ratio:4/3;object-fit:cover;object-position:center 20%;margin-top:20px;border-radius:var(--r)}
-details{border-top:1px solid var(--line);padding:18px 0}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';color:var(--ink2)}
-details[open] summary::after{content:'\2013'}
-details p{margin-top:10px;color:var(--ink2);font-size:15px}
-.todo{font-size:12px;color:#8a3b2a}
-.final{background:var(--ink);color:var(--paper);text-align:center;padding:84px 0}
-.final h2{font-size:42px}
-.final .muted{color:rgba(244,240,232,.7)}
-.final .bar{margin-top:26px;background:var(--paper);color:var(--ink);justify-content:center}
-.final .bar svg{fill:#1F1D1A}
-footer{padding:26px 0 110px;font-size:12px;color:var(--ink2);text-align:center}
-.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;z-index:20;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-.wa svg{width:30px;height:30px;fill:#fff}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tick div{animation:none}}
-.sl-meta{align-items:center}.sl-meta b{font-size:15px}.sl-meta .sw{font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--ink);animation:nudge 1.4s ease-in-out infinite}@keyframes nudge{50%{transform:translateX(8px)}}@media (prefers-reduced-motion:reduce){.sl-meta .sw{animation:none}}
-.inset{position:absolute;z-index:3;right:12px;top:12px;width:38%;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.4)}.inset video{aspect-ratio:4/5;object-fit:cover}.inset span{position:absolute;left:8px;top:6px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
-.l1{display:block;text-wrap:balance;overflow-wrap:break-word}
-.l2{display:block;font-style:italic;font-size:1.55em;line-height:1;margin-top:.22em;white-space:nowrap}
-@media (max-width:360px){.hv h1,.hero h1{font-size:29px}}
-@media (min-width:600px){.hv h1,.hero h1{font-size:44px}}
+        .btn-inquiry i { color: #fff; }
+        .dk-h, .hero h1, .section-desc, .dk-lede { text-wrap: pretty; }
+    </style>
+    <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://www.songshopbysong.com/global/#webpage",
+   "url": "https://www.songshopbysong.com/global/",
+   "name": "Korean Eyebrow Tattoo in Seoul (Jamsil) & Gangneung | SONGSHOP",
+   "inLanguage": "en",
+   "about": {
+    "@id": "https://www.songshopbysong.com/#organization"
+   },
+   "dateModified": "2026-12-24"
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://www.songshopbysong.com/#organization",
+   "name": "SONGSHOP",
+   "alternateName": [
+    "송샵"
+   ],
+   "url": "https://www.songshopbysong.com/",
+   "description": "Semi-permanent eyebrow and scalp micropigmentation (SMP) studio in Jamsil, Seoul and Gangneung, Korea. Treatments are performed by the director, Song Min Seong.",
+   "telephone": "+82-10-7579-6581",
+   "address": [
+    {
+     "@type": "PostalAddress",
+     "streetAddress": "백제고분로7길 24-19 3층",
+     "addressLocality": "Songpa-gu (Jamsil), Seoul",
+     "addressCountry": "KR"
+    },
+    {
+     "@type": "PostalAddress",
+     "streetAddress": "토성로 118",
+     "addressLocality": "Gangneung, Gangwon",
+     "addressCountry": "KR"
+    }
+   ],
+   "sameAs": [
+    "https://www.instagram.com/__songshop/",
+    "https://www.instagram.com/scalp_by_song/"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Will my brows look too dark right after?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. SONGSHOP adjusts the shade so you can go about your day right after the treatment."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "I have colour left from an old tattoo. Can you still work on it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on the colour and how strong it is. Send us a photo before booking and we can advise you properly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "When should I get a touch-up?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Considering the skin renewal cycle, we recommend 4 to 8 weeks after the first session."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where can I get it done, Jamsil or Gangneung?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SONGSHOP offers the same quality at the Jamsil main studio and the Gangneung studio. Please book first; we start with a detailed consultation when you arrive."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it hurt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Hardly at all. We apply numbing cream thoroughly before the treatment, and many guests fall asleep."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does it take, and how long does it last?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "About 1.5 hours from consultation to aftercare guidance; nano brows (hair-stroke) take up to about 3 hours. Nano brows last about 3 years; general techniques fade over 1 to 2 years depending on skin and care."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I wash my face the same day?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "With nano brows you can wash your face the same day. With general techniques, keep water off the brows for 3 days and skip exercise and saunas for about a week."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What treatments do you offer?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Korean natural brows, nano brows (hair-stroke), men's brows, cover-up of old brow tattoo colour, and scalp micropigmentation (SMP)."
+     }
+    }
+   ]
+  }
+ ]
+}
+    </script>
+<style>
+/* 언어 선택 탭 */
+.lang-tabs{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;justify-content:center;padding:calc(8px + env(safe-area-inset-top)) 6px 22px;background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,0))}
+.lang-tabs a{flex:0 0 auto;color:rgba(255,255,255,.8);text-decoration:none;font-size:13px;line-height:20px;padding:9px 8px 7px;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.55);border-bottom:2px solid transparent}
+.lang-tabs a[aria-current]{color:#fff;font-weight:700;border-bottom-color:#fff}
 </style>
 </head>
 <body>
 
-<!-- 1. HERO -->
-<section class="hero" data-sec="1_hero">
-  <div class="vb"><video src="/global/vid/hero.mp4" poster="/global/img/poster-hero.webp" autoplay muted loop playsinline preload="auto"></video></div>
-  <div class="nav"><span class="logo">SONGSHOP&reg;</span><div class="r"><a class="glass" href="#faq">FAQ</a><a class="solid js-contact" data-pos="nav" href="#">Book now</a></div></div>
-  <div class="in">
-    <h1 class="serif"><span class="l1">The best way to experience K-beauty in Gangneung?</span><em class="l2">Nano brows.</em></h1>
-    <p class="sub">Brows that look like your own hair. Gentle on your skin, made to last about 3 years.</p>
-    <a class="bar glass js-contact" data-pos="hero" href="#"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Send a photo to get started</span><b>&rarr;</b></a>
-    <p class="fine">Free brow consult &middot; Chat with us on WhatsApp</p>
-  </div>
-</section>
+    <div class="noise-overlay"></div>
 
-<div class="tick" aria-hidden="true"><div><span>Soft hair strokes</span><span>Fits your bone structure</span><span>Gentle on your skin</span><span>Lasts about 3 years</span><span>Almost painless</span><span>Soft hair strokes</span><span>Fits your bone structure</span><span>Gentle on your skin</span><span>Lasts about 3 years</span><span>Almost painless</span></div></div>
-
-<!-- 2. SLIDER -->
-<section data-sec="2_slider" style="padding-bottom:56px">
-  <div class="wrap"><p class="eyebrow">Real faces &middot; Real results</p><h2 class="serif" style="margin-bottom:0">Right after the procedure</h2></div>
-  <div class="slider" id="slider">
-    <figure class="slide"><img src="/global/img/ba1.webp" alt="Brows: after (top) and before (bottom)"><p>Top after &middot; bottom before</p></figure>
-    <figure class="slide"><img src="/global/img/ba2.webp" alt="Brows: after (top) and before (bottom)" loading="lazy"><p>Top after &middot; bottom before</p></figure>
-    <figure class="slide"><img src="/global/img/ba3.webp" alt="Brows: after (top) and before (bottom)" loading="lazy"><p>Top after &middot; bottom before</p></figure>
-    <figure class="slide"><img src="/global/img/ba4.webp" alt="Brows: after (top) and before (bottom)" loading="lazy"><p>Top after &middot; bottom before</p></figure>
-    <figure class="slide"><img src="/global/img/ba5.webp" alt="Brows: after (top) and before (bottom)" loading="lazy"><p>Top after &middot; bottom before</p></figure>
-  </div>
-  <div class="sl-meta"><span><b id="cnt">01</b> / 05</span><span class="sw">Swipe &rarr;</span></div>
-</section>
-
-<!-- 3. HOW IT WORKS -->
-<section style="background:var(--paper2);padding-top:64px" data-sec="3_how">
-  <div class="wrap">
-    <p class="eyebrow">How nano brows work</p>
-    <h2 class="serif">Dimension that <em>follows your bone structure</em></h2>
-    <p class="muted">Nano brows build real depth into your brow, shaped around the bones of your face, so they look natural from every angle.</p>
-    <div class="cards">
-      <div class="card" style="background:var(--paper)"><span class="n">01</span><h3>Fits your face</h3><p>Designed around your bone structure, not a template.</p></div>
-      <div class="card" style="background:var(--paper)"><span class="n">02</span><h3>Puncture, not cuts</h3><p>Much less damage to your skin than microblading.</p></div>
-      <div class="card" style="background:var(--paper)"><span class="n">03</span><h3>Lasts about 3 years</h3><p>Soft hair strokes that settle in naturally.</p></div>
+    <div id="blob-container">
+        <div class="ambient-shape shape-1" id="shape1"></div>
+        <div class="ambient-shape shape-2" id="shape2"></div>
     </div>
-  </div>
-</section>
 
-<!-- UP CLOSE -->
-<section data-sec="3b_closeup" style="padding-bottom:56px">
-  <div class="wrap">
-    <p class="eyebrow">Up close</p>
-    <h2 class="serif">Every hair, <em>drawn to fit her face</em></h2>
-    <img src="/global/img/guest-brow.webp" alt="Close-up of a guest's hair-stroke brow" loading="lazy" style="margin-top:20px;border-radius:14px;">
-    <img src="/global/img/guest-portrait.webp" alt="Smiling guest with natural, softly defined brows" loading="lazy" style="width:72%;margin:-48px 0 0 auto;position:relative;border-radius:14px;">
-  </div>
-</section>
+    <!-- Hero Section -->
+    <header class="hero" data-sec="1_hero">
+        <nav class="lang-tabs" aria-label="Language"><a href="/" lang="ko" hreflang="ko" data-lang="ko">한국어</a><a href="/global/" lang="en" hreflang="en" data-lang="en" aria-current="page">English</a><a href="/global/zh/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">简体中文</a><a href="/global/zh-tw/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-tw">繁體中文</a><a href="/global/ja/" lang="ja" hreflang="ja" data-lang="ja">日本語</a></nav>
+        <video id="hero-video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="metadata" poster="/hero-poster.webp">
+            <source src="/hero.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content" id="heroText">
+            <h1>Natural-looking brows,<br>right from day one.</h1>
+            <p class="hero-sub">What kind of brows would suit you?</p>
+            <div class="hero-brand">SONGSHOP</div>
+        </div>
+        <div class="scroll-indicator" onclick="window.scrollTo({top: window.innerHeight, behavior: 'smooth'});">
+            <span>SCROLL</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
 
-<!-- 4. COMPARE -->
-<section data-sec="4_compare">
-  <div class="wrap">
-    <p class="eyebrow">Two ways to draw a brow</p>
-    <h2 class="serif">Microblading cuts the skin. <em>Nano brows don&rsquo;t.</em></h2>
-    <div class="cmp">
-      <div><img src="/global/img/compare-basic.webp" alt="Microblading-style brow example" loading="lazy"><h3>Microblading</h3><p>Embroidery style. Strokes made by cutting the skin.</p></div>
-      <div class="n"><img src="/global/img/compare-nano.webp" alt="Nano brow hair-stroke close-up" loading="lazy"><h3>Nano brows</h3><p>Strokes made by puncture, with less skin damage.</p></div>
+
+    <!-- ══════ 증거 : 결 ══════ -->
+    <section class="proof-section" data-sec="2_proof">
+        <div class="container reveal">
+
+            <div class="dk-rule"><span class="k">Proof</span><span class="l"></span></div>
+            <h2 class="dk-h">Everyone says “natural.”<br><em>So we zoomed in.</em></h2>
+            <p class="dk-lede">Women or men, any brow: we create strokes that still look like your own hair when brushed aside.</p>
+
+            <div class="proof-duo">
+                <figure class="proof-media">
+                    <video class="proof-video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="metadata"
+                           poster="/brow-poster-w.jpg" tabindex="0" role="button" aria-label="Enlarge the video of a woman's brow being brushed">
+                        <source src="/brow-sweep-w.mp4" type="video/mp4">
+                    </video>
+                    <figcaption class="proof-badge"><span class="dot"></span> Women</figcaption>
+                    <span class="proof-zoom"><i class="fas fa-expand"></i> Zoom</span>
+                </figure>
+                <figure class="proof-media">
+                    <video class="proof-video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="metadata"
+                           poster="/brow-poster-m.jpg" tabindex="0" role="button" aria-label="Enlarge the video of a man's brow being brushed">
+                        <source src="/brow-sweep-m.mp4" type="video/mp4">
+                    </video>
+                    <figcaption class="proof-badge"><span class="dot"></span> Men</figcaption>
+                    <span class="proof-zoom"><i class="fas fa-expand"></i> Zoom</span>
+                </figure>
+            </div>
+            <div class="proof-note">
+                <span class="proof-note-tag"><i class="fas fa-circle"></i>Unedited · No retouching</span>
+            </div>
+
+            <div class="look">
+                <div class="look-i">
+                    <h3><span>01</span>Do the strokes look like your own hair?</h3>
+                    <p>Brows filled in as a solid shape show up as a block once you brush the hair aside. Hair strokes still look like your own brows.</p>
+                </div>
+                <div class="look-i">
+                    <h3><span>02</span>Do they follow your natural hair direction?</h3>
+                    <p>When you brush the hair up, the strokes should match your real hair, direction included.</p>
+                </div>
+                <div class="look-i">
+                    <h3><span>03</span>Do thickness and colour match your hair?</h3>
+                    <p>Only when thickness and tone match your own hair do the brows keep suiting your face for as long as they last.</p>
+                </div>
+            </div>
+
+            <div class="proof-close">
+                With a brow tattoo, <b>the details decide the result.</b><br>
+                Choose a studio that is confident enough to show you its work.
+            </div>
+
+            <div class="checks">
+                <div class="lab">Especially if</div>
+                <ul>
+                    <li><i class="fas fa-minus"></i><span>Sparse brows leave your face looking faint</span></li>
+                    <li><i class="fas fa-minus"></i><span>Your left and right brows are uneven</span></li>
+                    <li><i class="fas fa-minus"></i><span>An old brow tattoo has left residual colour</span></li>
+                    <li><i class="fas fa-minus"></i><span>You want your brows to change your look</span></li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Portfolio -->
+    <section class="section-padding reveal blur-trigger" data-sec="3_portfolio">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Real Portfolio</h2>
+                <span class="title-line"></span>
+                <p class="section-desc">Tap a photo<br>to see the natural change.</p>
+            </div>
+            <div class="scroll-wrapper">
+                <div class="horizontal-scroll">
+                    <div class="portfolio-card-wrap">
+                        <div class="portfolio-card interact-card">
+                            <img src="/1.webp" class="ba-image img-before" alt="Semi-permanent brows in Jamsil, before" loading="lazy" width="1080" height="1350">
+                            <img src="/2.webp" class="ba-image img-after" alt="Semi-permanent brows in Jamsil, after" loading="lazy" width="1080" height="1350">
+                            <div class="ba-label">After</div>
+                            <div class="guide-overlay"><i class="fas fa-hand-pointer"></i> Touch</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card-wrap">
+                        <div class="portfolio-card interact-card">
+                            <img src="/3.webp" class="ba-image img-before" alt="Semi-permanent brows in Gangneung, before" loading="lazy" width="1080" height="1350">
+                            <img src="/4.webp" class="ba-image img-after" alt="Semi-permanent brows in Gangneung, after" loading="lazy" width="1080" height="1350">
+                            <div class="ba-label">After</div>
+                            <div class="guide-overlay"><i class="fas fa-hand-pointer"></i> Touch</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card-wrap">
+                        <div class="portfolio-card interact-card">
+                            <img src="/7.webp" class="ba-image img-before" alt="Natural brows in Jamsil, before" loading="lazy" width="1080" height="1350">
+                            <img src="/8.webp" class="ba-image img-after" alt="Natural brows in Jamsil, after" loading="lazy" width="1080" height="1350">
+                            <div class="ba-label">After</div>
+                            <div class="guide-overlay"><i class="fas fa-hand-pointer"></i> Touch</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card-wrap">
+                        <div class="portfolio-card interact-card">
+                            <img src="/9.webp" class="ba-image img-before" alt="Natural brows in Jamsil, before" loading="lazy" width="1080" height="1350">
+                            <img src="/10.webp" class="ba-image img-after" alt="Natural brows in Jamsil, after" loading="lazy" width="1080" height="1350">
+                            <div class="ba-label">After</div>
+                            <div class="guide-overlay"><i class="fas fa-hand-pointer"></i> Touch</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card-wrap">
+                        <div class="portfolio-card interact-card">
+                            <img src="/11.webp" class="ba-image img-before" alt="Natural brows in Jamsil, before" loading="lazy" width="1080" height="1350">
+                            <img src="/12.webp" class="ba-image img-after" alt="Natural brows in Jamsil, after" loading="lazy" width="1080" height="1350">
+                            <div class="ba-label">After</div>
+                            <div class="guide-overlay"><i class="fas fa-hand-pointer"></i> Touch</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-card-wrap">
+                        <div class="portfolio-card interact-card">
+                            <img src="/before3.webp" class="ba-image img-before" alt="Natural brows in Jamsil, before" loading="lazy" width="1080" height="1350">
+                            <img src="/atfer3.webp" class="ba-image img-after" alt="Natural brows in Jamsil, after" loading="lazy" width="1080" height="1350">
+                            <div class="ba-label">After</div>
+                            <div class="guide-overlay"><i class="fas fa-hand-pointer"></i> Touch</div>
+                        </div>
+                    </div>
+                    <a href="https://www.instagram.com/__songshop/" class="more-card" target="_blank">
+                        <i class="fab fa-instagram" style="font-size:2.5rem; margin-bottom:15px; background: -webkit-linear-gradient(#f09433, #e6683c, #dc2743, #cc2366, #bc1888, #231557); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        <span class="more-text">See more<br>of our work</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════ 후기 ══════
+         ★ data-sec 는 "5_reviews" 로 고정한다.
+            집행 중인 광고의 전환 기준 이벤트(sec5_reviews)라 이름을 바꾸면 캠페인이 끊긴다.
+            물리적으로는 네 번째지만 번호는 5 를 유지하며, 4 번은 결번으로 둔다. ══════ -->
+    <section class="section-padding blog-section" data-sec="5_reviews">
+        <div class="container reveal">
+            <div class="text-center">
+                <h2 class="section-title">Real Reviews</h2>
+                <span class="title-line"></span>
+                <p class="section-desc">Honest reviews from clients in Jamsil and Gangneung<br><small>*Translated from Korean Naver blog posts</small></p>
+            </div>
+            <div class="scroll-wrapper">
+                <div class="horizontal-scroll">
+                    <a href="https://blog.naver.com/alsthf916/223859650061" class="blog-item" target="_blank">
+                        <div class="blog-thumb">
+                            <img src="/%ED%9B%84%EA%B8%B0%EC%8D%B8%EB%84%A4%EC%9D%BC1.webp" alt="SONGSHOP client review 1" loading="lazy" width="423" height="243">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">#CoverUp #HealingDiary</div>
+                            <h3 class="blog-title">No wonder regulars recommend SONGSHOP!</h3>
+                            <p class="blog-desc">I haven't touched my brows at all. Isn't the line pretty?</p>
+                            <div class="blog-link"><span class="naver-icon">N</span> Read the original (Korean)</div>
+                        </div>
+                    </a>
+                    <a href="https://blog.naver.com/9nalog/224159427888" class="blog-item" target="_blank">
+                        <div class="blog-thumb">
+                            <img src="/%ED%9B%84%EA%B8%B0%EC%8D%B8%EB%84%A4%EC%9D%BC6.webp" alt="SONGSHOP client review 2" loading="lazy" width="482" height="343">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">#Painless #SleptThroughIt</div>
+                            <h3 class="blog-title">Only one day after, and it's this natural??</h3>
+                            <p class="blog-desc">They kept the stroke texture I wanted and the director made it even more natural. I could go straight out with no problem at all!!</p>
+                            <div class="blog-link"><span class="naver-icon">N</span> Read the original (Korean)</div>
+                        </div>
+                    </a>
+                    <a href="https://blog.naver.com/jm3516/224102287028" class="blog-item" target="_blank">
+                        <div class="blog-thumb">
+                            <img src="/%ED%9B%84%EA%B8%B0%EC%8D%B8%EB%84%A4%EC%9D%BC2.webp" alt="SONGSHOP client review 3" loading="lazy" width="504" height="292">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">#PerfectLine #BareFaceReady</div>
+                            <h3 class="blog-title">One month after my brows at SONGSHOP</h3>
+                            <p class="blog-desc">See the brows? So natural even with no make-up 😍</p>
+                            <div class="blog-link"><span class="naver-icon">N</span> Read the original (Korean)</div>
+                        </div>
+                    </a>
+                    <a href="https://blog.naver.com/silk_0/223841865239" class="blog-item" target="_blank">
+                        <div class="blog-thumb">
+                            <img src="/%ED%9B%84%EA%B8%B0%EC%8D%B8%EB%84%A4%EC%9D%BC3.webp" alt="SONGSHOP client review 4" loading="lazy" width="685" height="394">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">#PaidMyself #BrowsReborn</div>
+                            <h3 class="blog-title">SONGSHOP brow photo review!</h3>
+                            <p class="blog-desc">They took care of every little detail, I'm so satisfied</p>
+                            <div class="blog-link"><span class="naver-icon">N</span> Read the original (Korean)</div>
+                        </div>
+                    </a>
+                    <a href="https://blog.naver.com/cgr8274/224235758330" class="blog-item" target="_blank">
+                        <div class="blog-thumb">
+                            <img src="/blog_formen.webp" alt="SONGSHOP client review 5" loading="lazy" width="900" height="361">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">#RealPro #NotTooBold</div>
+                            <h3 class="blog-title">My husband loves his new brows lol</h3>
+                            <p class="blog-desc">They said men's brows differ from women's: too dark can look harsh, so naturalness is the key</p>
+                            <div class="blog-link"><span class="naver-icon">N</span> Read the original (Korean)</div>
+                        </div>
+                    </a>
+                    <a href="https://blog.naver.com/ssong_1378/223834067219" class="blog-item" target="_blank">
+                        <div class="blog-thumb">
+                            <img src="/%ED%9B%84%EA%B8%B0%EC%8D%B8%EB%84%A4%EC%9D%BC4.webp" alt="SONGSHOP client review 6" loading="lazy" width="564" height="279">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">#HusbandsBrows #GroomingMan</div>
+                            <h3 class="blog-title">No cartoon brows! I took my husband along</h3>
+                            <p class="blog-desc">My husband is not good at grooming, but with just his brows...</p>
+                            <div class="blog-link"><span class="naver-icon">N</span> Read the original (Korean)</div>
+                        </div>
+                    </a>
+                    <a href="https://blog.naver.com/skarbs919191/222934436213" class="blog-item" target="_blank">
+                        <div class="blog-thumb">
+                            <img src="/%ED%9B%84%EA%B8%B0%EC%8D%B8%EB%84%A4%EC%9D%BC5.webp" alt="SONGSHOP client review 7" loading="lazy" width="567" height="277">
+                        </div>
+                        <div class="blog-content">
+                            <div class="blog-meta">#NaturalBrows #LashLift</div>
+                            <h3 class="blog-title">Brows + lash lift: a great combo</h3>
+                            <p class="blog-desc">I met friends right after and everyone said it turned out great! Now I see why people get it done</p>
+                            <div class="blog-link"><span class="naver-icon">N</span> Read the original (Korean)</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- ══════ 시술자 : 경력 ══════ -->
+    <section class="auth-section" data-sec="6_authority">
+        <div class="container reveal">
+
+            <div class="dk-rule"><span class="k">Your artist</span><span class="l"></span></div>
+            <h2 class="dk-h">You’re in good hands.<br><em>I’ll do work that lives up to my experience.</em></h2>
+            <p class="dk-lede">One-to-one, director-led treatment. At both Jamsil and Gangneung, the director does the work personally.</p>
+
+            <div class="creds-band">
+                <div class="ph" role="img" aria-label="Receiving awards at international PMU competitions in Taiwan and Japan"></div>
+                <div class="stamp">Award ceremony <em>International PMU competitions, Taiwan · Japan</em></div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number-wrap"><span class="stat-number" data-target="7">0</span><span class="stat-suffix"> yrs+</span></div>
+                    <p>Experience</p>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number-wrap"><span class="stat-number" data-target="3000">0</span><span class="stat-suffix">+</span></div>
+                    <p>Treatments</p>
+                </div>
+            </div>
+
+            <div class="rec">
+                <div class="rec-meta"><span class="rec-cat">Award</span><span class="rec-result">3rd overall</span></div>
+                <div class="rec-title">TNA × TNL × INCA Taiwan International PMU Competition</div>
+            </div>
+            <div class="rec">
+                <div class="rec-meta"><span class="rec-cat">Award</span><span class="rec-result">2nd</span></div>
+                <div class="rec-title">JIBC Japan International PMU Competition<span class="rec-sub">Eyebrows category</span></div>
+            </div>
+            <div class="rec">
+                <div class="rec-meta"><span class="rec-cat">Role</span><span class="rec-result">Judge</span></div>
+                <div class="rec-title">17th International Body Art Contest<span class="rec-sub">PMU SMP category</span></div>
+            </div>
+            <div class="rec">
+                <div class="rec-meta"><span class="rec-cat">Role</span><span class="rec-result">Special lecturer</span></div>
+                <div class="rec-title">Korea Central Tattooist Association<span class="rec-sub">In charge of the national tattooist exam course</span></div>
+            </div>
+            <div class="rec">
+                <div class="rec-meta"><span class="rec-cat">Abroad</span><span class="rec-result">2023</span></div>
+                <div class="rec-title">Chronic Ink · Toronto, Canada<span class="rec-sub">Resident artist · named Artist of February</span></div>
+            </div>
+            <div class="rec">
+                <div class="rec-meta"><span class="rec-cat">Abroad</span><span class="rec-result">2024</span></div>
+                <div class="rec-title">Beauty Friend · Los Angeles, USA<span class="rec-sub">Resident artist · K-beauty</span></div>
+            </div>
+
+            <p class="auth-note">
+                It's fine if you can't put the design you want into words.<br>
+                Just say “make it suit me” and that is enough.<br>
+                I’ll take responsibility for the rest.
+                <span>Song Min Seong（송민성）, Director of SONGSHOP</span>
+            </p>
+
+        </div>
+    </section>
+
+    <!-- 1:1 Consultation -->
+    <section class="section-padding process-section" data-sec="7_process">
+        <div class="container">
+            <div class="text-center reveal">
+                <h2 class="section-title">1:1 Consultation</h2>
+                <span class="title-line"></span>
+                <p class="section-desc">How your consultation works.</p>
+            </div>
+            <div class="process-grid reveal stagger-wrap">
+                <div class="process-item stagger-item">
+                    <img src="/%EC%83%81%EB%8B%B4.webp" class="process-bg" alt="Detailed consultation and analysis" loading="lazy" width="361" height="469">
+                    <div class="process-overlay">
+                        <div class="step-num">01</div>
+                        <h3 class="step-title">Consultation &amp; analysis</h3>
+                        <p class="step-desc">We carefully check your bone structure, facial asymmetry and any residual old colour.</p>
+                    </div>
+                </div>
+                <div class="process-item stagger-item">
+                    <img src="/%EB%94%94%EC%9E%90%EC%9D%B81.webp" class="process-bg" alt="Personal brow design" loading="lazy" width="634" height="584">
+                    <div class="process-overlay">
+                        <div class="step-num">02</div>
+                        <h3 class="step-title">Personal design</h3>
+                        <p class="step-desc">We check you sitting and lying down, with eyes open and closed, to find the best line.</p>
+                    </div>
+                </div>
+                <div class="process-item stagger-item">
+                    <img src="/%EC%9E%91%EC%97%85.webp" class="process-bg" alt="Delicate brow work in progress" loading="lazy" width="456" height="462">
+                    <div class="process-overlay">
+                        <div class="step-num">03</div>
+                        <h3 class="step-title">A delicate touch</h3>
+                        <p class="step-desc">With SONGSHOP’s gentle technique that keeps skin damage to a minimum, we place each stroke one by one.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 스타일 퀴즈 -->
+
+    <!-- FAQ -->
+    <section class="section-padding" style="background: white;" data-sec="9_faq">
+        <div class="container reveal stagger-wrap" style="max-width: 800px;">
+            <div class="text-center">
+                <h2 class="section-title">Q&amp;A</h2>
+                <span class="title-line"></span>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item stagger-item">
+                    <div class="faq-question">Q. Will my brows look too dark right after? <i class="fas fa-plus"></i></div>
+                    <div class="faq-answer"><p style="padding-bottom:24px;">No. SONGSHOP adjusts the shade so you can go about your day right after the treatment.</p></div>
+                </div>
+                <div class="faq-item stagger-item">
+                    <div class="faq-question">Q. I have colour left from an old tattoo. Can you still work on it? <i class="fas fa-plus"></i></div>
+                    <div class="faq-answer"><p style="padding-bottom:24px;">It depends on the colour and how strong it is. Send us a photo before booking and we can advise you properly.</p></div>
+                </div>
+                <div class="faq-item stagger-item">
+                    <div class="faq-question">Q. When should I get a touch-up? <i class="fas fa-plus"></i></div>
+                    <div class="faq-answer"><p style="padding-bottom:24px;">Considering the skin renewal cycle, we recommend 4 to 8 weeks after the first session.</p></div>
+                </div>
+                <div class="faq-item stagger-item">
+                    <div class="faq-question">Q. Where can I get it done, Jamsil or Gangneung? <i class="fas fa-plus"></i></div>
+                    <div class="faq-answer"><p style="padding-bottom:24px;">SONGSHOP offers the same quality at the Jamsil main studio and the Gangneung studio. Please book first; we start with a detailed consultation when you arrive.</p></div>
+                </div>
+                <div class="faq-item stagger-item">
+                    <div class="faq-question">Q. Does it hurt? <i class="fas fa-plus"></i></div>
+                    <div class="faq-answer"><p style="padding-bottom:24px;">Hardly at all. We apply numbing cream thoroughly before the treatment, and many guests fall asleep.</p></div>
+                </div>
+                <div class="faq-item stagger-item">
+                    <div class="faq-question">Q. How long does it take, and how long does it last? <i class="fas fa-plus"></i></div>
+                    <div class="faq-answer"><p style="padding-bottom:24px;">About 1.5 hours from consultation to aftercare guidance; nano brows (hair-stroke) take up to about 3 hours. Nano brows last about 3 years; general techniques fade over 1 to 2 years depending on skin and care.</p></div>
+                </div>
+                <div class="faq-item stagger-item">
+                    <div class="faq-question">Q. Can I wash my face the same day? <i class="fas fa-plus"></i></div>
+                    <div class="faq-answer"><p style="padding-bottom:24px;">With nano brows you can wash your face the same day. With general techniques, keep water off the brows for 3 days and skip exercise and saunas for about a week.</p></div>
+                </div>
+                <div class="faq-item stagger-item">
+                    <div class="faq-question">Q. What treatments do you offer? <i class="fas fa-plus"></i></div>
+                    <div class="faq-answer"><p style="padding-bottom:24px;">Korean natural brows, nano brows (hair-stroke), men's brows, cover-up of old brow tattoo colour, and scalp micropigmentation (SMP).</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <section class="store-info">
+                <h2 class="store-info-title">Our studios</h2>
+                <div class="store-grid">
+                    <div class="store-card">
+                        <h3>Jamsil main studio (Seoul)</h3>
+                        <p>서울 송파구 백제고분로7길 24-19 3층</p>
+                        <p class="store-hours">10:00 – 22:00 · By appointment</p>
+                    </div>
+                    <div class="store-card">
+                        <h3>Gangneung studio</h3>
+                        <p>강원특별자치도 강릉시 토성로 118</p>
+                        <p class="store-hours">10:00 – 22:00 · By appointment</p>
+                    </div>
+                </div>
+                <p class="store-note">No fixed day off; we open according to bookings. For prices and booking, message us on WhatsApp or Instagram DM. We can chat in English.</p>
+            </section>
+            <p class="biz-info"><span>Trade name SONGSHOP（송샵）</span> · <span>Representative Song Min Seong</span> · <span>Business registration no. 105-49-01453</span> · <span>contact@songshopbysong.com</span></p>
+            <p class="biz-info"><a href="/" lang="ko" hreflang="ko" data-lang="ko" style="color:inherit">한국어</a> · <a href="/global/" lang="en" hreflang="en" data-lang="en" style="color:inherit;font-weight:700">English</a> · <a href="/global/zh/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh" style="color:inherit">简体中文</a> · <a href="/global/zh-tw/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-tw" style="color:inherit">繁體中文</a> · <a href="/global/ja/" lang="ja" hreflang="ja" data-lang="ja" style="color:inherit">日本語</a></p>
+            <p>&copy; 2025 SONGSHOP. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Bar -->
+    <div class="floating-bar" id="floatingBar">
+        <a href="https://www.instagram.com/__songshop/" class="float-btn btn-insta" target="_blank">
+            <i class="fab fa-instagram"></i> Portfolio
+        </a>
+        <a href="https://wa.me/message/2FDF6C7GENSHM1" class="float-btn btn-inquiry" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i> Price & Booking
+        </a>
     </div>
-    <div class="spec">
-      <div class="r"><span>Lasts</span><span>1&ndash;2 years</span><b>About 3 years</b></div>
-      <div class="r"><span>Time</span><span>1.5 hours</span><b>Up to 3 hours</b></div>
+
+    <!-- 증거 영상 확대 보기 -->
+    <div class="vx" id="videoZoom" hidden>
+        <video class="vx-media" muted loop playsinline webkit-playsinline disablepictureinpicture disableremoteplayback x-webkit-airplay="deny" preload="auto"></video>
+        <span class="vx-tag"></span>
+        <span class="vx-hint"><i class="fas fa-xmark"></i> Tap anywhere to close</span>
     </div>
-  </div>
-</section>
 
-<!-- 5. DRAWING -->
-<section class="dark" data-sec="5_drawing">
-  <div class="wrap">
-    <p class="eyebrow">By hand, stroke by stroke</p>
-    <h2 class="serif">Drawn one hair <em>at a time</em></h2>
-    <div class="vcov"><video src="/global/vid/nano.mp4" autoplay muted loop playsinline preload="metadata"></video><div class="inset"><video src="/global/vid/detail.mp4" autoplay muted loop playsinline preload="metadata"></video><span>Detail</span></div></div>
-  </div>
-</section>
+    <!-- UI 기능 스크립트 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
 
-<!-- 6. CONSULT + DESIGN -->
-<section data-sec="6_consult">
-  <div class="wrap">
-    <p class="eyebrow">Before we start</p>
-    <h2 class="serif">We talk first. <em>Then we design.</em></h2>
-    <p class="muted">Tell us what you like. We look at your face together, then draw the shape until you love it.</p>
-    <video class="vid sq" src="/global/vid/consult.mp4" poster="/global/img/poster-consult.webp" autoplay muted loop playsinline preload="metadata"></video>
-    <p class="cap">01 &middot; Consultation</p>
-    <video class="vid f" src="/global/vid/design.mp4" autoplay muted loop playsinline preload="metadata"></video>
-    <p class="cap">02 &middot; Designing your brow</p>
-  </div>
-</section>
+            // 1. FAQ
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    const answer = item.querySelector('.faq-answer');
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                    });
+                    if (!isActive) {
+                        item.classList.add('active');
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
 
-<!-- 7. ARTIST -->
-<section style="background:var(--paper2)" data-sec="7_artist">
-  <div class="wrap">
-    <p class="eyebrow">Your artist</p>
-    <h2 class="serif">Song Min Seong, <em>head artist</em></h2>
-    <p class="muted">Every procedure is done by the head artist himself. He has worked with international clients in Toronto, LA, Indonesia and Japan, including many mixed-heritage clients.</p>
-    <img class="ph2" src="/mix.webp" alt="Song Min Seong at an international permanent makeup competition" loading="lazy">
-    <div class="proof"><div><b>7</b><span>years</span></div><div><b>3,000+</b><span>procedures</span></div></div>
-    <p class="cred"><small>2023 &middot; Toronto, Canada</small>Chronic Ink &middot; Artist of February</p>
-    <p class="cred"><small>Award</small>3rd overall, TNA &times; TNL &times; INCA (Taiwan)</p>
-    <p class="cred"><small>Award</small>2nd, Eyebrows, JIBC (Japan)</p>
-    <p class="cred"><small>Judge</small>International Body Art Contest</p>
-  </div>
-</section>
+            // 2. Scroll Reveal
+            if ('IntersectionObserver' in window) {
+                const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if(entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+                document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+            }
 
-<!-- 8. FAQ -->
-<section id="faq" data-sec="8_faq">
-  <div class="wrap">
-    <p class="eyebrow">Before you book</p>
-    <h2 class="serif">Questions</h2>
-    <details><summary>Will it hurt?</summary><p>Almost not. We use numbing cream, so most guests feel very little.</p></details>
-    <details><summary>How is it different from microblading?</summary><p>Microblading cuts the skin to make strokes. Nano brows use a puncture method, so there&rsquo;s less damage to your skin.</p></details>
-    <details><summary>How long does it last?</summary><p>About 3 years.</p></details>
-    <details><summary>How long does it take?</summary><p>Hair-stroke brows take up to 3 hours.</p></details>
-    <details><summary>Do you work with international guests?</summary><p>Yes &mdash; clients in Toronto, LA, Indonesia and Japan, including many mixed-heritage clients.</p></details>
-    <details><summary>Can I wash my face afterwards?</summary><p>Yes. With nano brows you can wash your face the same day.</p></details>
-  </div>
-</section>
+            // 3. Portfolio Card
+            const cards = document.querySelectorAll('.interact-card');
+            cards.forEach(card => {
+                const label = card.querySelector('.ba-label');
+                card.addEventListener('click', () => {
+                    card.classList.add('is-flipped-ani');
+                    setTimeout(() => {
+                        card.classList.toggle('showing-before');
+                        const isShowingBefore = card.classList.contains('showing-before');
+                        if (isShowingBefore) {
+                            label.textContent = "Before";
+                            label.style.background = "#8E7C68";
+                        } else {
+                            label.textContent = "After";
+                            label.style.background = "rgba(0,0,0,0.6)";
+                        }
+                    }, 200);
+                    setTimeout(() => card.classList.remove('is-flipped-ani'), 500);
+                });
+            });
 
-<!-- 9. FINAL -->
-<section class="final" data-sec="9_final">
-  <div class="wrap">
-    <h2 class="serif">Start your custom design today</h2>
-    <p class="muted">Send a photo of your brows. We&rsquo;ll reply with the style that fits your face and our open times.</p>
-    <a class="bar js-contact" data-pos="final" href="#"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Message us on WhatsApp</span><b>&rarr;</b></a>
-  </div>
-</section>
+            // 4. Floating Bar & Parallax
+            const floatingBar = document.getElementById('floatingBar');
+            const shape1 = document.getElementById('shape1');
+            const shape2 = document.getElementById('shape2');
+            const heroText = document.getElementById('heroText');
+            const scrollInd = document.querySelector('.scroll-indicator');
 
-<footer>SONGSHOP &middot; Gangneung &amp; Jamsil, Korea &middot; <a href="/" style="color:inherit">&#54620;&#44397;&#50612;</a><br>Exact address sent after booking.</footer>
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (scrollY > 300) floatingBar.classList.add('visible');
+                else floatingBar.classList.remove('visible');
 
-<a class="wa js-contact" data-pos="float" href="#" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+                shape1.style.transform = `translate(${scrollY * 0.05}px, ${scrollY * 0.1}px)`;
+                shape2.style.transform = `translate(${-scrollY * 0.05}px, ${-scrollY * 0.08}px)`;
 
+                if(scrollY < 700) {
+                    const opacityVal = 1 - (scrollY / 400);
+                    heroText.style.transform = `translateY(${scrollY * 0.3}px)`;
+                    heroText.style.opacity = opacityVal;
+                    heroText.style.filter = `blur(${scrollY / 60}px)`;
+                    if(scrollInd) {
+                        scrollInd.style.opacity = opacityVal;
+                        if(opacityVal < 0.1) scrollInd.style.pointerEvents = 'none';
+                        else scrollInd.style.pointerEvents = 'auto';
+                    }
+                }
+            });
+
+            // 5. 통계 숫자 카운터
+            function animateStats() {
+                const statNumbers = document.querySelectorAll('.stat-number');
+                if (statNumbers.length === 0) return;
+                const statsObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const el = entry.target;
+                            const target = parseInt(el.getAttribute('data-target'));
+                            const duration = 1800;
+                            const startTime = performance.now();
+                            function updateCounter(currentTime) {
+                                const elapsed = currentTime - startTime;
+                                const progress = Math.min(elapsed / duration, 1);
+                                const eased = 1 - Math.pow(1 - progress, 3);
+                                el.textContent = Math.floor(eased * target).toLocaleString('ko-KR');
+                                if (progress < 1) requestAnimationFrame(updateCounter);
+                                else el.textContent = target.toLocaleString('ko-KR');
+                            }
+                            requestAnimationFrame(updateCounter);
+                            observer.unobserve(el);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                statNumbers.forEach(num => statsObserver.observe(num));
+            }
+            animateStats();
+        });
+    </script>
+
+
+    <!-- ══════ 진단용 계측 스크립트 ══════ -->
+    <script>
+    (function () {
+      "use strict";
+
+      /* ---------- 공통 발사대 ---------- */
+      var LOC = (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('loc');
+          if (q) sessionStorage.setItem('ss_loc', q);
+          return sessionStorage.getItem('ss_loc') || 'unknown';
+        } catch (e) { return 'unknown'; }
+      })();
+
+      /* ★ 집행 중인 광고의 전환 기준 이벤트.
+         이 이름이 바뀌면 캠페인 최적화가 끊기므로 섹션 위치·이름을 함께 고정한다. */
+      var CONV_SEC = '5_reviews';
+
+      var sent = {};
+      function track(name, params, opts) {
+        params = params || {};
+        params.loc = LOC;
+        params.lp = 'global';
+        params.lang = (navigator.language || 'unknown').toLowerCase();
+        opts = opts || {};
+        if (opts.once) {
+          var key = opts.key || name;
+          if (sent[key]) return;
+          sent[key] = 1;
+        }
+        /* opts.to : 'both'(기본) | 'meta' | 'ga'
+           진단 전용 이벤트를 Meta 로 보내지 않기 위한 스위치.
+           Meta 커스텀 이벤트는 광고 최적화에 쓰이지 않으므로 이벤트 관리자만 채운다. */
+        var to = opts.to || 'both';
+        try {
+          if (to !== 'ga' && typeof fbq === 'function') {
+            /* 표준 이벤트(광고 최적화용)와 커스텀 이름(진단용)을 함께 전송해
+               이벤트 관리자 목록에서 kakao_quiz / kakao_float 가 분리되어 보이게 한다 */
+            if (opts.standard) fbq('track', opts.standard, params);
+            if (opts.standard || name === 'visit') fbq('trackCustom', name, params);
+          }
+        } catch (e) {}
+        try { if (to !== 'meta' && typeof gtag === 'function') gtag('event', name, params); } catch (e) {}
+      }
+
+      track('visit', {}, { once: true });
+
+      /* ---------- 활성 시간 계측 (탭이 보일 때만) ---------- */
+      var activeSec = 0, focused = null, dwell = {}, ratios = {}, maxDepth = 0, quizStep = 0;
+
+      setInterval(function () {
+        if (document.visibilityState !== 'visible') return;
+        activeSec++;
+        var best = null, bestR = 0.25;
+        for (var k in ratios) { if (ratios[k] > bestR) { bestR = ratios[k]; best = k; } }
+        if (best) {
+          focused = best;
+          dwell[best] = (dwell[best] || 0) + 1;
+        }
+      }, 1000);
+
+      /* ---------- 1층 : 도착 품질 ---------- */
+      var vis = 0;
+      var visTimer = setInterval(function () {
+        if (document.visibilityState !== 'visible') return;
+        if (++vis >= 3) {
+          clearInterval(visTimer);
+          track('engaged_3s', {}, { once: true });
+        }
+      }, 1000);
+
+
+      /* ── 영상 자동재생 ──────────────────────────────────────────────
+         autoplay 속성만 믿을 수 없다. 특히 인스타·페이스북 인앱 브라우저:
+           · 안드로이드 WebView 는 "재생에 사용자 동작 필요" 가 기본값이라
+             첫 터치·스크롤 전까지 play() 가 전부 거부될 수 있다
+           · iOS WKWebView 는 playsinline 이 없으면 전체화면으로 튀고,
+             저전력 모드에서는 어떤 자동재생도 막는다
+           · 동시에 재생 가능한 video 수에도 제한이 있다
+         그래서 (1) 화면 안의 것만 재생해 동시 수를 줄이고 (2) 상태를 주기적으로
+         점검하며 (3) 사용자 동작·브라우저 강제정지에서 되살린다.
+         기본 재생 아이콘은 CSS 에서 이미 숨겨 두었다. ──────────────────── */
+      (function () {
+        var vids = Array.prototype.slice.call(document.querySelectorAll('video[autoplay]'));
+        var suspended = [];        /* 확대 보기처럼 "일부러" 멈춰둔 영상 */
+
+        function isSuspended(v) { return suspended.indexOf(v) !== -1; }
+        function suspend(v) { if (!isSuspended(v)) suspended.push(v); v.pause(); }
+        function release(v) { var i = suspended.indexOf(v); if (i !== -1) suspended.splice(i, 1); }
+
+        function inView(v) {
+          var r = v.getBoundingClientRect();
+          var h = window.innerHeight || document.documentElement.clientHeight;
+          return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < h;
+        }
+
+        function tryPlay(v) {
+          if (isSuspended(v)) return;
+          v.muted = true;          /* 속성뿐 아니라 프로퍼티도 세워야 정책을 통과한다 */
+          var p;
+          try { p = v.play(); } catch (e) { return; }
+          if (p && p.catch) p.catch(function () {});   /* 조용히 실패 — sweep 이 다시 시도한다 */
+        }
+
+        /* 재생·정지 판단을 이 함수 하나로만 한다.
+           IntersectionObserver 와 pause 이벤트가 서로 다른 기준을 쓰면
+           경계에서 껐다 켰다 하며 싸우게 된다 */
+        function sweep() {
+          if (document.visibilityState !== 'visible') return;
+          for (var i = 0; i < vids.length; i++) {
+            var v = vids[i];
+            if (isSuspended(v)) continue;
+            if (inView(v)) { if (v.paused) tryPlay(v); }
+            else if (!v.paused) v.pause();
+          }
+        }
+
+        function watch(v) {
+          /* 브라우저가 임의로 멈춘 경우(메모리 압박·오디오 포커스 등) 되살린다.
+             sweep 이 화면 밖이라 멈춘 것이면 inView 가 false 라 그대로 둔다 */
+          v.addEventListener('pause', function () {
+            if (isSuspended(v) || !inView(v)) return;
+            if (document.visibilityState !== 'visible') return;
+            setTimeout(function () { if (v.paused) tryPlay(v); }, 120);
+          });
+          v.addEventListener('loadeddata', function () { if (inView(v)) tryPlay(v); });
+        }
+        vids.forEach(watch);
+
+        /* 임계값 통과 시점에만 발화하므로 즉시 반응용으로만 쓰고,
+           판단은 sweep 에 맡긴다 */
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(sweep, { threshold: [0, 0.15, 0.5] });
+          vids.forEach(function (v) { io.observe(v); });
+        }
+
+        /* 사용자 동작마다 재시도. 안드로이드 인앱 웹뷰는 첫 제스처 전까지
+           자동재생이 통째로 막힐 수 있어 이 경로가 유일한 복구 수단이 된다 */
+        ['touchstart', 'touchend', 'pointerdown', 'click', 'scroll', 'keydown'].forEach(function (ev) {
+          document.addEventListener(ev, sweep, { passive: true });
+        });
+        document.addEventListener('visibilitychange', sweep);
+        window.addEventListener('pageshow', sweep);   /* 뒤로가기 캐시 복귀 */
+        window.addEventListener('resize', sweep);
+
+        sweep();
+        setInterval(sweep, 1000);   /* 최후의 안전망 — 어떤 경로로 멈추든 1초 안에 복구 */
+
+        /* ── 증거 영상 : 탭하면 확대, 다시 탭하면 닫힘 ──
+           원본 노드를 옮기면 브라우저가 영상을 다시 읽어들이므로 건드리지 않는다.
+           오버레이에 같은 소스로 재생하고, 그동안 원본은 suspend 해 동시 재생 수를 유지한다. */
+        var zoom = document.getElementById('videoZoom');
+        if (zoom) {
+          var zVid = zoom.querySelector('.vx-media');
+          var zTag = zoom.querySelector('.vx-tag');
+          var origin = null;
+
+          /* 오버레이 영상도 같은 관리 대상에 넣는다.
+             닫혀 있으면 display:none 이라 inView 가 false → 자동으로 정지된다 */
+          vids.push(zVid);
+          watch(zVid);
+
+          function openZoom(v) {
+            if (!zoom.hidden) return;
+            origin = v;
+            var badge = v.parentNode.querySelector('.proof-badge');
+            zTag.textContent = badge ? badge.textContent.trim() : '';
+            var srcEl = v.querySelector('source');
+            zVid.src = v.currentSrc || (srcEl && srcEl.getAttribute('src')) || '';
+            if (v.poster) zVid.poster = v.poster;
+            zoom.hidden = false;
+            document.body.style.overflow = 'hidden';
+            suspend(v);
+            tryPlay(zVid);
+            track('act_proof_zoom', { which: zTag.textContent }, { to: 'ga' });  /* 진단용 → GA4 만 */
+          }
+
+          function closeZoom() {
+            if (zoom.hidden) return;
+            zoom.hidden = true;
+            document.body.style.overflow = '';
+            zVid.pause();
+            zVid.removeAttribute('src');
+            zVid.load();                 /* 버퍼를 비워 디코더 슬롯을 돌려준다 */
+            if (origin) { release(origin); tryPlay(origin); origin = null; }
+          }
+
+          document.querySelectorAll('.proof-video').forEach(function (v) {
+            v.addEventListener('click', function () { openZoom(v); });
+            v.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoom(v); }
+            });
+          });
+          zoom.addEventListener('click', closeZoom);
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeZoom();
+          });
+        }
+      })();
+
+      /* ---------- 2·3층 : 섹션 도달 & 체류 ---------- */
+      document.addEventListener('DOMContentLoaded', function () {
+
+        var secs = document.querySelectorAll('[data-sec]');
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              var name = en.target.getAttribute('data-sec');
+              ratios[name] = en.isIntersecting ? en.intersectionRatio : 0;
+              /* 화면보다 긴 섹션은 비율이 0.5에 못 미치므로
+                 "화면의 절반 이상을 차지했는가"도 같이 본다 */
+              var vh = window.innerHeight || document.documentElement.clientHeight;
+              var reached = en.intersectionRatio >= 0.5 ||
+                            (en.isIntersecting && en.intersectionRect.height >= vh * 0.5);
+              if (reached) {
+                /* 전환 이벤트만 기존 이름 그대로 양쪽 전송 (광고 최적화 기준) */
+                if (name === CONV_SEC) track('sec' + name, {}, { once: true });
+                /* 가격표 도달은 Meta 로도 보낸다 — 광고별 이탈률을 보기 위해 */
+                if (name === '5b_price') track('price_view', {}, { once: true });
+                /* 나머지 섹션 도달은 진단용 → GA4 에만. 이름 하나에 파라미터로 구분한다 */
+                track('section_reach', { section: name }, { once: true, key: 'reach_' + name, to: 'ga' });
+              }
+            });
+          }, { threshold: [0, 0.05, 0.1, 0.25, 0.4, 0.5, 0.75, 1] });
+          secs.forEach(function (s) { io.observe(s); });
+        }
+
+        /* ---------- 스크롤 최대 깊이 ---------- */
+        window.addEventListener('scroll', function () {
+          var d = document.documentElement;
+          var p = (d.scrollTop || window.scrollY) / (d.scrollHeight - d.clientHeight) * 100;
+          if (p > maxDepth) maxDepth = Math.min(100, Math.round(p));
+        }, { passive: true });
+
+        /* ---------- 상호작용 ---------- */
+        function engaged(kind) {
+          track('engaged_view', { kind: kind }, { once: true });
+        }
+
+        document.querySelectorAll('.portfolio-card').forEach(function (c) {
+          c.addEventListener('click', function () {
+            if (!c.classList.contains('showing-before')) {
+              track('act_portfolio', {}, { once: true });
+              engaged('portfolio');
+            }
+          });
+        });
+        document.querySelectorAll('.blog-item').forEach(function (it, i) {
+          it.addEventListener('click', function () {
+            track('act_review', { index: i + 1 });
+            engaged('review');
+          });
+        });
+        document.querySelectorAll('.faq-question').forEach(function (q, i) {
+          q.addEventListener('click', function () {
+            track('act_faq', { index: i + 1 }, { once: true });
+            engaged('faq');
+          });
+        });
+        var more = document.querySelector('.more-card');
+        if (more) more.addEventListener('click', function () { track('act_more_portfolio'); });
+        var insta = document.querySelector('.btn-insta');
+        if (insta) insta.addEventListener('click', function () { track('act_instagram', { placement: 'float' }); });
+
+
+
+
+        /* ---------- 가격표 통과 여부 (가격 보고 계속 읽었는가) ---------- */
+        var priceSec = document.querySelector('[data-sec="5b_price"]');
+        if (priceSec && 'IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              /* 가격표가 화면 위로 완전히 빠져나감 = 통과 */
+              if (!e.isIntersecting && e.boundingClientRect.top < 0) {
+                track('price_pass', {}, { once: true });
+              }
+            });
+          }, { threshold: 0 }).observe(priceSec);
+        }
+
+
+
+
+        /* ---------- 카톡 문구 (리터치 포함 단일 플랜) ---------- */
+        var curPlan = '리터치 포함', curPrice = '19', curFeel = '베이직';
+        function syncCta() {
+          var cta = document.getElementById('mainCta');
+          if (!cta) return;
+          var label = '[' + curFeel + ' · ' + curPlan + ' ' + curPrice + '만] 예약 가능한 날짜 문의드려요';
+          cta.href = 'https://pf.kakao.com/_xhKxnhxj/chat?text=' + encodeURIComponent(label);
+          cta.dataset.tier = curFeel + '/' + curPlan;
+        }
+
+        /* ---------- 느낌 선택 → 사진·유지기간·카톡 문구 전환 ---------- */
+        var mainCta = document.getElementById('mainCta');
+        document.querySelectorAll('.feel').forEach(function (f) {
+          f.addEventListener('click', function () {
+            if (this.classList.contains('on')) return;
+            document.querySelectorAll('.feel').forEach(function (o) { o.classList.remove('on'); });
+            this.classList.add('on');
+            var name = this.dataset.feel, keep = this.dataset.keep;
+            curFeel = name; syncCta();
+            track('feel_pick', { feel: name });
+          });
+        });
+
+        /* ---------- 가격표 CTA ---------- */
+        document.querySelectorAll('.price-cta, .pv-cta').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            track('kakao_price', { tier: this.dataset.tier || 'unknown' }, { standard: 'Contact' });
+          });
+        });
+        /* ---------- 상담 CTA ---------- */
+        var floatBtn = document.querySelector('.btn-inquiry');
+        if (floatBtn) floatBtn.addEventListener('click', function () {
+          track('contact_whatsapp', {
+            placement: 'float',
+            section: focused || 'unknown',
+            depth: maxDepth
+          }, { standard: 'Contact' });
+        });
+      });
+
+      /* ---------- 4층 : 이탈 스냅샷 ---------- */
+      function bucket(n) {
+        if (n < 3) return '0-2';
+        if (n < 10) return '3-9';
+        if (n < 30) return '10-29';
+        if (n < 60) return '30-59';
+        return '60+';
+      }
+      var exited = false;
+      function exitSnapshot() {
+        if (exited) return;
+        exited = true;
+        var pairs = [];
+        for (var k in dwell) pairs.push([k, dwell[k]]);
+        pairs.sort(function (a, b) { return b[1] - a[1]; });
+        var top = pairs.length ? pairs[0][0] : null;
+        /* GA4 이벤트 파라미터 값은 100자 제한.
+           전 섹션을 이어붙이면 체류가 긴 방문자일수록 뒤가 잘리므로 상위 3개만 남긴다 */
+        var str = pairs.slice(0, 3).map(function (p) { return p[0] + ':' + p[1]; });
+        track('lp_exit', {
+          last_section: focused || '1_hero',
+          top_section: top || '1_hero',
+          depth: maxDepth,
+          active: bucket(activeSec),
+          quiz_step: quizStep,
+          dwell: str.join(',')
+        });
+      }
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') exitSnapshot();
+      });
+      window.addEventListener('pagehide', exitSnapshot);
+    })();
+    </script>
 <script>
-/* 연락 경로: 송샵 WhatsApp Business (QR에서 읽은 링크). 영어 인스타 핸들이 생기면 IG_HANDLE에 넣으면 인스타 DM이 우선. */
-var IG_HANDLE = '';
-var WHATSAPP = 'https://wa.me/message/2FDF6C7GENSHM1';
-var CONTACT = IG_HANDLE ? 'https://ig.me/m/' + IG_HANDLE : WHATSAPP;
-
-var LOC = (function(){ try { return new URLSearchParams(location.search).get('utm_content') || 'organic'; } catch(e){ return 'unknown'; } })();
-var sent = {};
-function track(name, params, opts){
-  params = params || {}; params.loc = LOC; params.lp = 'global'; params.lang = (navigator.language || 'unknown').toLowerCase(); opts = opts || {};
-  if (opts.once){ if (sent[name]) return; sent[name] = 1; }
-  try { if (typeof fbq === 'function'){ if (opts.standard) fbq('track', opts.standard, params); fbq('trackCustom', name, params); } } catch(e){}
-  try { if (typeof gtag === 'function') gtag('event', name, params); } catch(e){}
-}
-
-/* 방문자 언어 확인용(클릭 전): 페이지마다 한 번 */
-track('visit', {}, { once: true });
-
-document.querySelectorAll('.js-contact').forEach(function(a){
-  a.href = CONTACT; a.target = '_blank'; a.rel = 'noopener';
-  a.addEventListener('click', function(){ track('contact_' + (IG_HANDLE ? 'ig' : 'whatsapp'), { pos: a.dataset.pos }, { standard: 'Contact' }); });
+/* 직접 고른 언어를 기억한다 */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[data-lang]');
+  if(a){try{localStorage.setItem('ss_lang',a.getAttribute('data-lang'));}catch(_){}}
 });
-document.querySelectorAll('.js-kakao').forEach(function(a){
-  a.addEventListener('click', function(){ track('contact_kakao', { pos: a.dataset.pos }, { standard: 'Contact' }); });
-});
-
-/* 섹션 도달 (광고 최적화 후보: 4_portfolio) */
-var io = new IntersectionObserver(function(es){
-  es.forEach(function(e){ if (e.isIntersecting) track('sec_' + e.target.dataset.sec, {}, { once: true }); });
-}, { threshold: .35 });
-document.querySelectorAll('[data-sec]').forEach(function(s){ io.observe(s); });
-
-
-/* before/after slider counter */
-var sl=document.getElementById('slider'), cnt=document.getElementById('cnt');
-if(sl&&cnt){ sl.addEventListener('scroll',function(){ var w=sl.firstElementChild.offsetWidth+12; var i=Math.round(sl.scrollLeft/w)+1; cnt.textContent=('0'+Math.min(i,5)).slice(-2); },{passive:true}); }
 </script>
 </body>
 </html>

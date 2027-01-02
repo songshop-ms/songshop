@@ -144,6 +144,18 @@
   }
   .zoom:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 
+  /* 두피문신 전후: 세로 3칸, 누르면 크게 */
+  .ba-card{padding:12px 12px 14px}
+  .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .ba-grid .zoom{margin:0}
+  .ba-grid .zoom::after{display:none}
+  .ba-grid img,.ba-grid video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:5px;background:var(--soft);pointer-events:none}
+  .ba-grid em{display:block;padding:8px 0 2px;font-style:normal;font-size:.88rem;font-weight:600;line-height:1.5;text-align:center;color:var(--ink)}
+  .ba-hint{margin:4px 0 0;text-align:center;font-size:.8rem;line-height:1.6;color:var(--mute)}
+  .ba-intro{margin:12px 4px 0;padding-top:14px;border-top:1px solid var(--line);font-size:.92rem;line-height:1.75;text-align:center;word-break:keep-all;color:var(--ink)}
+  .lb video{display:block;width:auto;max-width:100%;max-height:72vh;margin:0 auto;border-radius:8px}
+  .lb img[hidden],.lb video[hidden]{display:none}
+
   .lb{
     position:fixed;inset:0;z-index:60;padding:20px;
     display:flex;align-items:center;justify-content:center;
@@ -168,6 +180,8 @@
     color:#fff;font-size:22px;line-height:1;cursor:pointer;
   }
   .lb-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  /* 세로로 긴 두피 전후: 양옆 흰 여백 없이 */
+  .lb.tall img{width:auto;max-width:100%;max-height:72vh;margin:0 auto;background:none}
   @media(prefers-reduced-motion:reduce){ .lb{transition:none} }
 
   /* 함께 받으면 / 동반할인 */
@@ -495,6 +509,27 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
   <!-- 4. 두피문신 -->
   <section>
     <div class="sec-h"><span class="n">5</span><h2>두피문신</h2></div>
+    <div class="card ba-card">
+      <div class="ba-grid">
+        <button type="button" class="zoom" data-zoom="/scalp-hairline.webp"
+                data-name="두피문신 · 헤어라인" data-desc="위 시술 전 · 아래 시술 후" aria-label="헤어라인 시술 전후 크게 보기">
+          <img src="/scalp-hairline-s.webp" width="360" height="640" alt="헤어라인 두피문신 시술 전(위)과 시술 후(아래)" loading="lazy" decoding="async">
+          <em>헤어라인</em>
+        </button>
+        <button type="button" class="zoom" data-zoom="/scalp-parting.webp"
+                data-name="두피문신 · 가르마" data-desc="위 시술 전 · 아래 시술 후" aria-label="가르마 시술 전후 크게 보기">
+          <img src="/scalp-parting-s.webp" width="360" height="640" alt="가르마 두피문신 시술 전(위)과 시술 후(아래)" loading="lazy" decoding="async">
+          <em>가르마</em>
+        </button>
+        <button type="button" class="zoom" data-zoom="/scalp-crown-s.webp" data-video="/scalp-crown.mp4"
+                data-name="두피문신 · 정수리" data-desc="위 시술 전 · 아래 시술 후" aria-label="정수리 시술 전후 크게 보기">
+          <video data-lazyplay src="/scalp-crown-s.mp4" poster="/scalp-crown-s.webp" width="360" height="640" muted loop playsinline preload="none" disablepictureinpicture></video>
+          <em>정수리</em>
+        </button>
+      </div>
+      <p class="ba-hint">위 시술 전 · 아래 시술 후 · 누르면 크게 보여요</p>
+      <p class="ba-intro">햇볕에 비쳐도, 머리를 쓸어 넘겨도<br><b>자연스러운 진하기</b>에 맞춰<br>시술하는 것을 원칙으로 합니다.</p>
+    </div>
     <div class="card">
       <div class="prow" style="align-items:center;margin-top:0">
         <div class="pname" style="font-size:1.08rem">헤어라인</div>
@@ -644,6 +679,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
   <button type="button" class="lb-x" id="lbX" aria-label="닫기">&times;</button>
   <div class="lb-inner">
     <img id="lbImg" src="" alt="">
+    <video id="lbVideo" muted loop playsinline preload="none" hidden></video>
     <div class="lb-cap"><b id="lbName"></b><span id="lbDesc"></span></div>
   </div>
 </div>
@@ -720,6 +756,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
   var lb = document.getElementById('lb');
   if (lb) {
     var lbImg  = document.getElementById('lbImg');
+    var lbVideo = document.getElementById('lbVideo');
     var lbName = document.getElementById('lbName');
     var lbDesc = document.getElementById('lbDesc');
     var lbX    = document.getElementById('lbX');
@@ -730,6 +767,15 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
       /* 닫는 중에 다시 열면 예약된 hidden 처리가 창을 삼켜버린다 */
       if (hideT) { clearTimeout(hideT); hideT = null; }
       opener = btn;
+      var vid = btn.getAttribute('data-video');
+      lb.classList.toggle('tall', !!btn.closest('.ba-grid'));
+      lbImg.hidden = !!vid;
+      lbVideo.hidden = !vid;
+      if (vid) {
+        lbVideo.poster = btn.getAttribute('data-zoom');
+        lbVideo.src = vid;
+        var p = lbVideo.play(); if (p && p.catch) p.catch(function () {});
+      }
       lbImg.src = btn.getAttribute('data-zoom');
       lbImg.alt = btn.getAttribute('data-name') + ' 시술 예시';
       lbName.textContent = btn.getAttribute('data-name');
@@ -744,6 +790,7 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
 
     function closeLb() {
       lb.classList.remove('on');
+      lbVideo.pause();
       document.body.style.overflow = '';
       hideT = setTimeout(function () { lb.hidden = true; hideT = null; }, 180);
       if (opener) { opener.focus(); opener = null; }

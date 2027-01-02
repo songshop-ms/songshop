@@ -94,12 +94,15 @@ h1 span{display:block;color:var(--sub);font-weight:600;font-size:1.05rem;letter-
 .cta--sub{background:var(--ink-2);color:var(--paper);}
 
 /* 극사실 카드 → 기법 설명 페이지 (.cta 는 상담 이벤트에 쓰여서 별도 클래스) */
-.learn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;
-  padding:14px 16px;border:1px solid var(--line);border-radius:6px;transition:opacity .2s ease;}
+.learn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;
+  padding:16px 16px 16px 18px;border-radius:8px;background:var(--paper);color:var(--ink);text-decoration:none;}
 .learn:active{opacity:.85;}
-.learn small{display:block;font-size:.78rem;line-height:1.5;color:var(--faint);}
-.learn b{display:block;margin-top:1px;font-size:.95rem;font-weight:700;color:var(--paper);}
-.learn i{font-style:normal;font-size:1.15rem;color:var(--sub);}
+.learn small{display:block;font-size:.82rem;line-height:1.5;color:rgba(17,18,20,.66);}
+.learn b{display:block;margin-top:2px;font-size:1.05rem;line-height:1.4;font-weight:700;color:var(--ink);}
+.learn i{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);
+  font-style:normal;font-size:1.05rem;line-height:34px;text-align:center;animation:learn-nudge 3s ease-in-out infinite;}
+@keyframes learn-nudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(4px)}90%{transform:translateX(0)}95%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.learn b::after,.learn i{animation:none!important}}
 
 .notes{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);}
 .notes p{font-size:.88rem;color:var(--sub);line-height:1.8;}
@@ -138,9 +141,9 @@ footer{margin-top:56px;font-size:.74rem;color:var(--faint);letter-spacing:.03em;
     <p class="desc">원래 내 눈썹처럼 자연스럽게</p>
 
     <div class="media">
-      <video autoplay muted loop playsinline preload="metadata"
-             poster="https://raw.githubusercontent.com/songshop-ms/songshop_formen/main/brow-poster.jpg">
-        <source src="https://raw.githubusercontent.com/songshop-ms/songshop_formen/main/%EB%88%88%EC%8D%B9%EC%93%B8%EA%B8%B0.mp4" type="video/mp4">
+      <video data-lazyplay muted loop playsinline preload="none"
+             poster="/hosoo/brow-natural-poster.webp">
+        <source src="/hosoo/brow-natural.mp4" type="video/mp4">
       </video>
     </div>
     <p class="media-cap">실제 시술 직후 · 보정 없음</p>
@@ -170,12 +173,12 @@ footer{margin-top:56px;font-size:.74rem;color:var(--faint);letter-spacing:.03em;
 <div class="hs-car">
         <div class="hs-track" role="group" aria-roledescription="carousel" aria-label="극사실 눈썹 예시">
           <div class="hs-slide">
-            <img src="/hosoo/hs-ba-m.webp" width="1200" height="1200" alt="극사실 눈썹 시술 전(위)과 시술 후(아래) 비교 사진" loading="lazy" decoding="async">
+            <img src="/hosoo/hs-ba-m.webp" width="1000" height="1000" alt="극사실 눈썹 시술 전(위)과 시술 후(아래) 비교 사진" loading="lazy" decoding="async">
             <span class="ba-s up">시술 전</span>
             <span class="ba-s dn">시술 후</span>
           </div>
           <div class="hs-slide">
-            <video src="/hosoo/hs-m2.mp4" poster="/hosoo/hs-m2-poster.jpg" muted loop playsinline preload="none" aria-label="극사실 눈썹 시술 후 영상"></video>
+            <video src="/hosoo/hs-m2.mp4" data-poster="/hosoo/hs-m2-poster.webp" muted loop playsinline preload="none" aria-label="극사실 눈썹 시술 후 영상"></video>
           </div>
         </div>
         <div class="hs-dots"><button type="button" aria-label="1번째: 전후 비교 사진" aria-current="true"></button><button type="button" aria-label="2번째: 시술 후 영상" aria-current="false"></button></div>
@@ -225,6 +228,16 @@ document.querySelectorAll('.cta').forEach(function (btn) {
 });
 </script>
 <script>
+/* 자동재생 영상: 화면 가까이 왔을 때만 받고, 벗어나면 멈춤 */
+(function(){
+  var vs=[].slice.call(document.querySelectorAll('video[data-lazyplay]'));
+  function go(v){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+  if(!('IntersectionObserver' in window)){vs.forEach(go);return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target._on=e.isIntersecting;e.isIntersecting?go(e.target):e.target.pause();});},{rootMargin:'200px 0px'});
+  vs.forEach(function(v){io.observe(v);});
+  /* 저전력 모드 등으로 자동재생이 막히면 터치할 때 보이는 영상만 다시 재생 */
+  ['touchend','click'].forEach(function(n){document.addEventListener(n,function(){vs.forEach(function(v){if(v._on&&v.paused)go(v);});},{passive:true});});
+})();
 /* 헤어스트록 남자 예시 슬라이드: 점 표시·점 누르기, 영상은 보이는 동안 두 번째 장에서만 재생 */
 (function(){
   [].forEach.call(document.querySelectorAll('.hs-car'),function(c){
@@ -238,7 +251,7 @@ document.querySelectorAll('.cta').forEach(function (btn) {
     }
     t.addEventListener('scroll',function(){clearTimeout(t._w);t._w=setTimeout(sync,60);},{passive:true});
     ds.forEach(function(d,k){d.addEventListener('click',function(){t.scrollTo({left:k*t.clientWidth,behavior:'smooth'});});});
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync();},{threshold:.4}).observe(c);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen&&v&&!v.poster&&v.dataset.poster)v.poster=v.dataset.poster;sync();},{threshold:.4}).observe(c);
     else seen=true;
   });
 })();

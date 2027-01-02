@@ -280,8 +280,8 @@ footer{margin-top:56px;font-size:.74rem;color:var(--faint);letter-spacing:.03em;
       <p class="lab">실제 시술 후 비교</p>
       <p class="lab" style="margin-top:14px;color:var(--paper)">자연 눈썹</p>
       <figure class="media r43">
-        <video data-autoplay muted loop playsinline preload="metadata" aria-label="자연 눈썹 실제 시술 직후 영상">
-          <source src="https://raw.githubusercontent.com/songshop-ms/songshop_formen/main/%EB%88%88%EC%8D%B9%EC%93%B8%EA%B8%B0.mp4" type="video/mp4">
+        <video data-autoplay muted loop playsinline preload="none" poster="/hosoo/brow-natural-poster.webp" aria-label="자연 눈썹 실제 시술 직후 영상">
+          <source src="/hosoo/brow-natural.mp4" type="video/mp4">
         </video>
       </figure>
       <p class="cap">실제 시술 직후 · 보정 없음</p>
@@ -291,12 +291,12 @@ footer{margin-top:56px;font-size:.74rem;color:var(--faint);letter-spacing:.03em;
 <div class="hs-car">
           <div class="hs-track" role="group" aria-roledescription="carousel" aria-label="헤어스트록 예시">
             <div class="hs-slide">
-              <img src="/hosoo/hs-ba-m.webp" width="1200" height="1200" alt="헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy">
+              <img src="/hosoo/hs-ba-m.webp" width="1000" height="1000" alt="헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy">
               <span class="ba-l ba-top">시술 전</span>
               <span class="ba-l ba-bot">시술 후</span>
             </div>
             <div class="hs-slide">
-              <video src="/hosoo/hs-m2.mp4" poster="/hosoo/hs-m2-poster.jpg" muted loop playsinline preload="none" aria-label="헤어스트록 시술 후 눈썹 영상"></video>
+              <video src="/hosoo/hs-m2.mp4" data-poster="/hosoo/hs-m2-poster.webp" muted loop playsinline preload="none" aria-label="헤어스트록 시술 후 눈썹 영상"></video>
             </div>
           </div>
           <div class="hs-dots"><button type="button" aria-label="1번째: 전후 비교 사진" aria-current="true"></button><button type="button" aria-label="2번째: 시술 후 영상" aria-current="false"></button></div>
@@ -391,7 +391,7 @@ document.querySelectorAll('a[href*="pf.kakao.com"]').forEach(function(a){
     }
     t.addEventListener('scroll',function(){clearTimeout(t._w);t._w=setTimeout(sync,60);},{passive:true});
     ds.forEach(function(d,k){d.addEventListener('click',function(){t.scrollTo({left:k*t.clientWidth,behavior:'smooth'});});});
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync();},{threshold:.4}).observe(c);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen&&v&&!v.poster&&v.dataset.poster)v.poster=v.dataset.poster;sync();},{threshold:.4}).observe(c);
     else seen=true;
   });
 })();

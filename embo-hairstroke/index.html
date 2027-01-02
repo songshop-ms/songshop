@@ -301,12 +301,12 @@ footer a{color:inherit}
 <div class="hs-car">
             <div class="hs-track" role="group" aria-roledescription="carousel" aria-label="남자 헤어스트록 예시">
               <div class="hs-slide">
-                <img src="/hs-ba-m.webp" width="1200" height="1200" alt="남자 헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy" decoding="async">
+                <img src="/hs-ba-m.webp" width="1000" height="1000" alt="남자 헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy" decoding="async">
                 <span class="ba-l ba-top">시술 전</span>
                 <span class="ba-l ba-bot">시술 후</span>
               </div>
               <div class="hs-slide">
-                <video src="/hs-m2.mp4" poster="/hs-m2-poster.jpg" muted loop playsinline preload="none" aria-label="남자 헤어스트록 시술 후 눈썹 영상"></video>
+                <video src="/hs-m2.mp4" data-poster="/hs-m2-poster.webp" muted loop playsinline preload="none" aria-label="남자 헤어스트록 시술 후 눈썹 영상"></video>
               </div>
             </div>
             <div class="hs-dots"><button type="button" aria-label="1번째: 전후 비교 사진" aria-current="true"></button><button type="button" aria-label="2번째: 시술 후 영상" aria-current="false"></button></div>
@@ -327,7 +327,7 @@ footer a{color:inherit}
       <figure class="after">
         <div class="after-k">헤어스트록</div>
         <div class="ba" style="--s:34.95%">
-          <img src="/hs-ba-w.webp" width="1200" height="1200" alt="여자 헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy" decoding="async">
+          <img src="/hs-ba-w.webp" width="1000" height="1000" alt="여자 헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy" decoding="async">
           <span class="ba-l ba-top">시술 전</span>
           <span class="ba-l ba-bot">시술 후</span>
         </div>
@@ -445,7 +445,7 @@ document.querySelectorAll('a[href*="pf.kakao.com"]').forEach(function(a){
     }
     t.addEventListener('scroll',function(){clearTimeout(t._w);t._w=setTimeout(sync,60);},{passive:true});
     ds.forEach(function(d,k){d.addEventListener('click',function(){t.scrollTo({left:k*t.clientWidth,behavior:'smooth'});});});
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync();},{threshold:.4}).observe(c);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;if(seen&&v&&!v.poster&&v.dataset.poster)v.poster=v.dataset.poster;sync();},{threshold:.4}).observe(c);
     else seen=true;
   });
 })();

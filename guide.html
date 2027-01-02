@@ -252,6 +252,16 @@
     text-decoration:none;font-size:1rem;
   }
   footer{text-align:center;color:var(--mute);font-size:.8rem;padding:8px 0 20px;line-height:1.7}
+/* 헤어스트록 남자 예시: 사진 → 영상 슬라이드 */
+.hs-car{position:relative;height:100%}
+.hs-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.hs-track::-webkit-scrollbar{display:none}
+.hs-slide{position:relative;flex:0 0 100%;scroll-snap-align:start;line-height:0}
+.hs-slide .ba-l,.hs-slide .ba-s{line-height:1.5}
+.hs-slide video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;pointer-events:none;background:#1c1a18}
+.hs-dots{position:absolute;right:10px;top:10px;display:flex;gap:6px;padding:6px 9px;border-radius:999px;background:rgba(28,26,24,.55)}
+.hs-dots button{pointer-events:auto;width:8px;height:8px;padding:0;border:0;border-radius:4px;background:rgba(255,255,255,.6);transition:width .2s,background .2s;cursor:pointer}
+.hs-dots button[aria-current="true"]{width:18px;background:#fff}
 </style>
 
 <!-- Meta Pixel -->
@@ -371,9 +381,19 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
           <span class="ba-s dn">시술 후</span>
         </div>
         <div class="ba-m" id="hs-ba-m" style="--s:35.95%" role="tabpanel" aria-labelledby="hs-tab-m" hidden>
-          <img src="/hs-ba-m.webp" width="1200" height="1200" alt="남자 헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy" decoding="async">
-          <span class="ba-s up">시술 전</span>
-          <span class="ba-s dn">시술 후</span>
+<div class="hs-car">
+            <div class="hs-track" role="group" aria-roledescription="carousel" aria-label="남자 헤어스트록 예시">
+              <div class="hs-slide">
+                <img src="/hs-ba-m.webp" width="1200" height="1200" alt="남자 헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy" decoding="async">
+                <span class="ba-s up">시술 전</span>
+                <span class="ba-s dn">시술 후</span>
+              </div>
+              <div class="hs-slide">
+                <video src="/hs-m2.mp4" poster="/hs-m2-poster.jpg" muted loop playsinline preload="none" aria-label="남자 헤어스트록 시술 후 눈썹 영상"></video>
+              </div>
+            </div>
+            <div class="hs-dots"><button type="button" aria-label="1번째: 전후 비교 사진" aria-current="true"></button><button type="button" aria-label="2번째: 시술 후 영상" aria-current="false"></button></div>
+          </div>
         </div>
       </div>
 
@@ -752,6 +772,25 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
       if (e.key === 'Escape' && !lb.hidden) closeLb();
     });
   }
+})();
+</script>
+<script>
+/* 헤어스트록 남자 예시 슬라이드: 점 표시·점 누르기, 영상은 보이는 동안 두 번째 장에서만 재생 */
+(function(){
+  [].forEach.call(document.querySelectorAll('.hs-car'),function(c){
+    var t=c.querySelector('.hs-track'),ds=[].slice.call(c.querySelectorAll('.hs-dots button')),v=c.querySelector('video'),seen=false;
+    function cur(){return t.clientWidth?Math.round(t.scrollLeft/t.clientWidth):0;}
+    function sync(){
+      var i=cur();
+      ds.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false');});
+      if(!v)return;
+      if(i===1&&seen){var p=v.play();if(p&&p.catch)p.catch(function(){});}else v.pause();
+    }
+    t.addEventListener('scroll',function(){clearTimeout(t._w);t._w=setTimeout(sync,60);},{passive:true});
+    ds.forEach(function(d,k){d.addEventListener('click',function(){t.scrollTo({left:k*t.clientWidth,behavior:'smooth'});});});
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting;sync();},{threshold:.4}).observe(c);
+    else seen=true;
+  });
 })();
 </script>
 </body>

@@ -216,6 +216,7 @@
     border:1px solid var(--line);border-radius:7px;overflow:hidden;
   }
   .ba-m video{display:block;width:100%;height:auto;pointer-events:none}
+  .ba-m img{display:block;width:100%;height:auto}
   .ba-m video::-webkit-media-controls{display:none !important}
   .ba-m video::-webkit-media-controls-start-playback-button{
     display:none !important;-webkit-appearance:none;
@@ -227,7 +228,8 @@
     background:rgba(44,44,44,.72);color:#fff;font-size:.7rem;font-weight:600;line-height:1.45;
   }
   .ba-s.up{top:8px}
-  .ba-s.dn{bottom:8px}
+  /* 전후 사진은 위·아래 이음새가 50%가 아니라 --s 로 따로 준다 */
+  .ba-s.dn{top:calc(var(--s,50%) + 8px)}
 
   .dual{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
     padding:13px 0;border-bottom:1px solid var(--soft)}
@@ -363,17 +365,13 @@ src="https://www.facebook.com/tr?id=1885392752224522&ev=PageView&noscript=1" /><
                 id="hs-tab-m" aria-controls="hs-ba-m" aria-selected="false">남자</button>
       </div>
       <div class="ba">
-        <div class="ba-m" id="hs-ba-w" role="tabpanel" aria-labelledby="hs-tab-w">
-          <video src="/hs-w.mp4" poster="/hs-w-poster.jpg"
-                 autoplay loop muted playsinline preload="auto" disablepictureinpicture
-                 aria-label="여자 헤어스트록 시술 전후"></video>
+        <div class="ba-m" id="hs-ba-w" style="--s:34.95%" role="tabpanel" aria-labelledby="hs-tab-w">
+          <img src="/hs-ba-w.webp" width="1200" height="1200" alt="여자 헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy" decoding="async">
           <span class="ba-s up">시술 전</span>
           <span class="ba-s dn">시술 후</span>
         </div>
-        <div class="ba-m" id="hs-ba-m" role="tabpanel" aria-labelledby="hs-tab-m" hidden>
-          <video src="/hs-m.mp4" poster="/hs-m-poster.jpg"
-                 loop muted playsinline preload="metadata" disablepictureinpicture
-                 aria-label="남자 헤어스트록 시술 전후"></video>
+        <div class="ba-m" id="hs-ba-m" style="--s:35.95%" role="tabpanel" aria-labelledby="hs-tab-m" hidden>
+          <img src="/hs-ba-m.webp" width="1200" height="1200" alt="남자 헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy" decoding="async">
           <span class="ba-s up">시술 전</span>
           <span class="ba-s dn">시술 후</span>
         </div>

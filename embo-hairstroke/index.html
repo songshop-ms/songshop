@@ -106,11 +106,12 @@ ul.points li:first-child{border-top:1px solid var(--line)}
 .after{margin-top:22px}
 .after-k{font-size:.78rem;font-weight:700;letter-spacing:.14em;color:var(--brand);margin-bottom:8px}
 .after video{display:block;width:100%;height:auto;border-radius:12px;background:#e9e4de;cursor:pointer}
+.after img{display:block;width:100%;height:auto;border-radius:12px;background:#e9e4de}
 .after figcaption{margin-top:8px;text-align:center;font-size:.8rem;color:#8d867d}
 .ba{position:relative}
-.ba-l{position:absolute;left:12px;font-size:.74rem;font-weight:700;letter-spacing:.08em;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.65);pointer-events:none}
+.ba-l{position:absolute;left:12px;font-size:.74rem;font-weight:700;letter-spacing:.08em;color:#fff;padding:3px 10px;border-radius:999px;background:rgba(28,26,24,.62);text-shadow:0 1px 5px rgba(0,0,0,.65);pointer-events:none}
 .ba-top{top:12px}
-.ba-bot{top:calc(50% + 12px)}
+.ba-bot{top:calc(var(--s,50%) + 12px)}
 
 /* 가까이서 보면 — 폰에서는 한 줄에 영상 하나(선이 커 보이게) */
 .stack{display:grid;grid-template-columns:1fr;gap:26px;margin-top:6px}
@@ -286,10 +287,8 @@ footer a{color:inherit}
       </figure>
       <figure class="after">
         <div class="after-k">헤어스트록</div>
-        <div class="ba">
-          <video data-autoplay muted loop playsinline preload="none" poster="/hs-m-poster.jpg" style="aspect-ratio:720/810" aria-label="남자 헤어스트록 시술 전(위)과 시술 후(아래) 영상">
-            <source src="/hs-m.mp4" type="video/mp4">
-          </video>
+        <div class="ba" style="--s:35.95%">
+          <img src="/hs-ba-m.webp" width="1200" height="1200" alt="남자 헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy" decoding="async">
           <span class="ba-l ba-top">시술 전</span>
           <span class="ba-l ba-bot">시술 후</span>
         </div>
@@ -307,10 +306,8 @@ footer a{color:inherit}
       </figure>
       <figure class="after">
         <div class="after-k">헤어스트록</div>
-        <div class="ba">
-          <video data-autoplay muted loop playsinline preload="none" poster="/hs-w-poster.jpg" style="aspect-ratio:720/798" aria-label="여자 헤어스트록 시술 전(위)과 시술 후(아래) 영상">
-            <source src="/hs-w.mp4" type="video/mp4">
-          </video>
+        <div class="ba" style="--s:34.95%">
+          <img src="/hs-ba-w.webp" width="1200" height="1200" alt="여자 헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy" decoding="async">
           <span class="ba-l ba-top">시술 전</span>
           <span class="ba-l ba-bot">시술 후</span>
         </div>

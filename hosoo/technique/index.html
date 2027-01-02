@@ -79,9 +79,9 @@ ul.points li:last-child{border-bottom:0}
 .photo img{display:block;width:100%;height:auto;border-radius:6px}
 .photo.sm img{max-width:420px;margin:0 auto}
 .ba{position:relative}
-.ba-l{position:absolute;left:12px;font-size:.74rem;font-weight:700;letter-spacing:.08em;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.65)}
+.ba-l{position:absolute;left:12px;font-size:.74rem;font-weight:700;letter-spacing:.08em;color:#fff;padding:3px 10px;border-radius:999px;background:rgba(28,26,24,.62);text-shadow:0 1px 5px rgba(0,0,0,.65)}
 .ba-top{top:12px}
-.ba-bot{top:calc(50% + 12px)}
+.ba-bot{top:calc(var(--s,50%) + 12px)}
 .photo figcaption{margin-top:8px;font-size:.78rem;color:var(--faint);text-align:center}
 
 /* 한눈에 비교 — 항목명 한 줄 + 자연 눈썹 | 극사실(헤어스트록) 두 칸 */
@@ -277,8 +277,8 @@ footer{margin-top:56px;font-size:.74rem;color:var(--faint);letter-spacing:.03em;
       <p class="cap">실제 시술 직후 · 보정 없음</p>
 
       <p class="lab" style="margin-top:22px;color:var(--paper)">극사실 눈썹 (헤어스트록)</p>
-      <figure class="photo ba" style="margin-top:8px">
-        <img src="/hosoo/technique/hairstroke-ba.webp" width="1000" height="1000" alt="헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy">
+      <figure class="photo ba" style="margin-top:8px;--s:35.95%">
+        <img src="/hosoo/hs-ba-m.webp" width="1200" height="1200" alt="헤어스트록 시술 전(위)과 시술 후(아래) 눈썹 비교 사진" loading="lazy">
         <span class="ba-l ba-top">시술 전</span>
         <span class="ba-l ba-bot">시술 후</span>
       </figure>
